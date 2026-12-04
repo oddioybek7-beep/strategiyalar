@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mashq — Strategiyalar</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Bosh sahifa</a> / Mashq</div>
+    <h1>🧠 Mashq</h1>
+    <p class="lead">Bilimingizni sinab ko'ring: grafikdagi sham patternlarini toping va Order Block, FVG, bank manipulyatsiyasi hamda risk menejment bo'yicha testdan o'ting.</p>
+    <div class="meta"><span>🕯️ 29 ta pattern</span><span>❓ 15 ta nazariy savol</span></div>
+  </div>
+</section>
+
+<main class="section">
+  <div class="container">
+    <div class="tabs">
+      <button class="chip active" data-tab="pattern">🕯️ Patternni toping</button>
+      <button class="chip" data-tab="theory">📚 Bilim testi</button>
+    </div>
+
+    <!-- Pattern viktorinasi -->
+    <div class="panel quiz" id="tab-pattern">
+      <div class="quiz-head">
+        <span>Ball: <b id="pScore">0</b> / <b id="pTotal">0</b></span>
+        <button class="btn btn-ghost small" id="pNext">Keyingi ➜</button>
+      </div>
+      <p class="muted">Grafikda <span class="hl">ajratilgan</span> shamlar qaysi pattern?</p>
+      <div class="chart-box" id="pChart" style="margin-top:10px"></div>
+      <div class="quiz-opts" id="pOpts"></div>
+      <p class="quiz-msg" id="pMsg"></p>
+    </div>
+
+    <!-- Nazariy test -->
+    <div class="panel quiz hidden" id="tab-theory">
+      <div class="quiz-head">
+        <span>Savol <b id="tNum">1</b> / <b id="tLen">0</b> · To'g'ri: <b id="tScore">0</b></span>
+        <button class="btn btn-ghost small" id="tNext">Keyingi ➜</button>
+      </div>
+      <div id="tBody">
+        <p class="quiz-q" id="tQ"></p>
+        <div class="quiz-opts one" id="tOpts"></div>
+        <p class="quiz-msg" id="tMsg"></p>
+        <p class="quiz-exp" id="tExp"></p>
+      </div>
+      <div id="tResult" class="hidden" style="text-align:center;padding:20px 0">
+        <h3 id="tResTitle"></h3>
+        <p id="tResText" class="muted" style="margin:8px 0 16px"></p>
+        <button class="btn btn-primary" id="tRestart">Qaytadan boshlash</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="js/charts.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/layout.js?v=2"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+  // Tablar
+  document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('.tabs .chip').forEach(c => c.classList.toggle('active', c === b));
+    $('tab-pattern').classList.toggle('hidden', b.dataset.tab !== 'pattern');
+    $('tab-theory').classList.toggle('hidden', b.dataset.tab !== 'theory');
+  });
+
+  /* ---- Pattern viktorinasi ---- */
+  let pScore = 0, pTotal = 0, cur = null;
+  function nextPattern() {
+    let p;
+    do { p = PATTERNS[Math.floor(Math.random() * PATTERNS.length)]; } while (p === cur);
+    cur = p;
+    const opts = shuffle([p, ...shuffle(PATTERNS.filter(x => x !== p)).slice(0, 3)]);
+    $('pChart').innerHTML = drawChart(p.candles, { h: 200, highlight: p.hl });
+    $('pMsg').textContent = '';
+    $('pOpts').innerHTML = opts.map(o => `<button data-n="${o.en}">${o.name}</button>`).join('');
+  }
+  $('pOpts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const ok = b.dataset.n === cur.en;
+    pTotal++; if (ok) pScore++;
+    document.querySelectorAll('#pOpts button').forEach(x => { x.disabled = true; if (x.dataset.n === cur.en) x.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    $('pMsg').innerHTML = ok
+      ? `<span style="color:var(--bull)">✅ To'g'ri! ${cur.name} — ${cur.signal}</span>`
+      : `<span style="color:var(--bear)">❌ Noto'g'ri. To'g'ri javob: ${cur.name} (${cur.en})</span>`;
+    $('pScore').textContent = pScore; $('pTotal').textContent = pTotal;
+  });
+  $('pNext').addEventListener('click', nextPattern);
+  nextPattern();
+
+  /* ---- Nazariy test ---- */
+  let order = [], ti = 0, tScore = 0, answered = false;
+  function startTheory() {
+    order = shuffle(QUIZ); ti = 0; tScore = 0;
+    $('tLen').textContent = order.length; $('tScore').textContent = 0;
+    $('tBody').classList.remove('hidden'); $('tResult').classList.add('hidden'); $('tNext').classList.remove('hidden');
+    showQ();
+  }
+  function showQ() {
+    const q = order[ti]; answered = false;
+    $('tNum').textContent = ti + 1;
+    $('tQ').textContent = q.q;
+    $('tMsg').textContent = ''; $('tExp').textContent = '';
+    $('tOpts').innerHTML = shuffle(q.a.map((t, i) => ({ t, i })))
+      .map(o => `<button data-i="${o.i}">${o.t}</button>`).join('');
+  }
+  $('tOpts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || answered) return;
+    answered = true;
+    const q = order[ti], ok = +b.dataset.i === q.c;
+    if (ok) tScore++;
+    $('tScore').textContent = tScore;
+    document.querySelectorAll('#tOpts button').forEach(x => { x.disabled = true; if (+x.dataset.i === q.c) x.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    $('tMsg').innerHTML = ok ? '<span style="color:var(--bull)">✅ To\'g\'ri!</span>' : '<span style="color:var(--bear)">❌ Noto\'g\'ri</span>';
+    $('tExp').textContent = '💡 ' + q.e;
+  });
+  $('tNext').addEventListener('click', () => {
+    if (!answered) return;
+    if (++ti < order.length) return showQ();
+    const pct = Math.round(tScore / order.length * 100);
+    $('tBody').classList.add('hidden'); $('tNext').classList.add('hidden'); $('tResult').classList.remove('hidden');
+    $('tResTitle').textContent = `Natija: ${tScore} / ${order.length} (${pct}%)`;
+    $('tResText').textContent = pct >= 80 ? "🏆 Ajoyib! Siz nazariyani yaxshi bilasiz. Endi backtest va demo hisobga o'ting."
+      : pct >= 50 ? "👍 Yaxshi, lekin ba'zi bo'limlarni qayta o'qib chiqing."
+      : "📚 Bo'limlarni yana bir bor diqqat bilan o'rganib chiqing va qaytadan urinib ko'ring.";
+  });
+  $('tRestart').addEventListener('click', startTheory);
+  startTheory();
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank manipulyatsiyasi strategiyasi — Strategiyalar</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Bosh sahifa</a> / Bank manipulyatsiyasi</div>
+    <h1>🏦 Bank manipulyatsiyasi strategiyasi</h1>
+    <p class="lead">Banklar va market-meykerlar katta pozitsiya ochish uchun likvidlikka muhtoj. Ular narxni oddiy treyderlarning stop-losslari to'plangan joyga olib borib, o'sha buyurtmalar hisobiga pozitsiya ochadi. Bu bo'limda shu "o'yin"ni qanday ko'rish va undan foyda olishni o'rganasiz.</p>
+    <div class="meta"><span>📶 Daraja: O'rta–Yuqori</span><span>⏱️ O'qish: ~40 daqiqa</span><span>🧭 ICT / Smart Money / Wyckoff</span></div>
+  </div>
+</section>
+
+<div class="container page-layout">
+  <aside class="toc" id="toc"></aside>
+  <main class="content">
+
+    <section>
+      <h2 id="nima">Bank manipulyatsiyasi nima?</h2>
+      <p>Tasavvur qiling, bank 500 million dollarlik EURUSD sotib olmoqchi. Buning uchun bozorda shuncha <b>sotish buyurtmasi</b> kerak. Eng ko'p sotish buyurtmalari qayerda? — Xaridorlarning <b>stop-losslari</b> (ular sotish buyurtmasi bo'lib ishlaydi) va breakout sotuvchilarining sell-stoplari to'plangan <b>swing low lar ostida</b>.</p>
+      <p>Shuning uchun narx avval pastga — stoplar tomon "itariladi", stoplar ishga tushadi, bank ularni arzon narxda sotib oladi va narx keskin yuqoriga qaytadi. Oddiy treyder uchun bu "stopimni urib, keyin men o'ylagan tomonga ketdi" degan holat.</p>
+      <div class="callout info">💡 Treydingda "manipulyatsiya" so'zi noqonuniy harakatni emas, <b>likvidlikni yig'ish (liquidity engineering)</b> jarayonini anglatadi. Bu bozorning tabiiy mexanizmi — uni tushungan treyder olomon bilan emas, katta pul bilan bir tomonda bo'ladi.</div>
+      <div class="grid three">
+        <div class="panel"><h4>1. Likvidlik qayerda?</h4><p>Olomon stoplarini qayerga qo'yadi — aniq high/low lar, trend chiziqlari, yumaloq sonlar.</p></div>
+        <div class="panel"><h4>2. Sweep</h4><p>Narx o'sha joyga boradi, stoplarni ishga tushiradi va tezda qaytadi.</p></div>
+        <div class="panel"><h4>3. Haqiqiy harakat</h4><p>Likvidlik yig'ilgach, narx haqiqiy yo'nalishda kuchli harakat qiladi.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="likvidlik">Likvidlik turlari</h2>
+      <div class="table-wrap">
+        <table class="terms">
+          <thead><tr><th>Turi</th><th>Qayerda</th><th>Nima uchun</th></tr></thead>
+          <tbody>
+            <tr><td>BSL</td><td>Swing high lar ustida</td><td><b>Buy-side liquidity</b> — sotuvchilarning stoplari va breakout buy-stoplari.</td></tr>
+            <tr><td>SSL</td><td>Swing low lar ostida</td><td><b>Sell-side liquidity</b> — xaridorlarning stoplari va sell-stoplar.</td></tr>
+            <tr><td>Equal Highs/Lows</td><td>Bir xil darajadagi 2+ cho'qqi/pastlik</td><td>"Double top/bottom" — olomon uchun aniq daraja, stoplar zich to'planadi. Eng sevimli nishon.</td></tr>
+            <tr><td>Trendline</td><td>Trend chizig'i ortida</td><td>Har bir teginishda trend chizig'i "kuchliroq" ko'rinadi va ortida stoplar yig'iladi.</td></tr>
+            <tr><td>PDH / PDL</td><td>Oldingi kun High/Low</td><td>Kunlik likvidlik maqsadi.</td></tr>
+            <tr><td>PWH / PWL</td><td>Oldingi hafta High/Low</td><td>Haftalik likvidlik maqsadi.</td></tr>
+            <tr><td>Sessiya H/L</td><td>Osiyo / London high va low</td><td>Kundalik manipulyatsiyaning asosiy nishoni.</td></tr>
+            <tr><td>Inducement</td><td>OB oldidagi kichik swing</td><td>Erta kirgan treyderlar uchun "tuzoq" — avval u olinadi, keyin haqiqiy OB ishlaydi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="stophunt">Stop hunt (stoplarni ovlash)</h2>
+      <div class="chart-box" data-chart="STOPHUNT"></div>
+      <p>Narx ikki marta 55 da to'xtadi (equal highs) — olomon "qarshilik" deb sotdi va stoplarini 55 ustiga qo'ydi. Keyin bitta sham <b>uzun soya</b> bilan 55 ustiga chiqib stoplarni yig'di va daraja ostida yopildi. Shundan keyin kuchli tushish (displacement) boshlandi.</p>
+      <h3>Stop hunt belgilari</h3>
+      <ul class="clean">
+        <li>Narx aniq darajadan (equal highs/lows, sessiya H/L) <b>soya bilan</b> o'tadi, lekin <b>tana</b> daraja ortida yopilmaydi.</li>
+        <li>Sweep dan keyin darhol <b>qarama-qarshi yo'nalishda displacement</b>.</li>
+        <li>Kichik TF da <b>MSS / CHoCH</b> va yangi FVG paydo bo'ladi.</li>
+        <li>Ko'pincha <b>Killzone</b> vaqtida yoki yangilik paytida sodir bo'ladi.</li>
+      </ul>
+      <div class="callout warn">⚠️ Narx darajadan tana bilan o'tib, ortida mustahkam yopilsa — bu sweep emas, haqiqiy <b>breakout</b> bo'lishi mumkin. Tasdiqni (MSS) kuting.</div>
+    </section>
+
+    <section>
+      <h2 id="amd">AMD — Power of 3</h2>
+      <p>Har bir kun (va hafta) ko'pincha 3 bosqichdan iborat bo'ladi: <b>Akkumulyatsiya → Manipulyatsiya → Distribyutsiya</b>.</p>
+      <div class="chart-box" data-chart="AMD"></div>
+      <div class="grid three">
+        <div class="panel" style="border-top:3px solid #8b97ab">
+          <h4>A — Akkumulyatsiya</h4>
+          <p>Osiyo sessiyasi. Narx tor diapazonda yuradi. Banklar jimgina pozitsiya yig'adi, diapazonning ikki tomonida stoplar to'planadi.</p>
+        </div>
+        <div class="panel" style="border-top:3px solid #ef4444">
+          <h4>M — Manipulyatsiya</h4>
+          <p>London ochilishi. Narx kunning haqiqiy yo'nalishiga <b>teskari</b> yolg'on harakat qiladi (Judas swing), diapazon tashqarisidagi stoplarni yig'adi.</p>
+        </div>
+        <div class="panel" style="border-top:3px solid #22c55e">
+          <h4>D — Distribyutsiya</h4>
+          <p>London–Nyu-York. Haqiqiy, kuchli harakat. Narx kunning qarama-qarshi likvidligiga boradi. Bu yerda pul ishlanadi.</p>
+        </div>
+      </div>
+      <div class="callout ok">✅ <b>Kunlik sham analogiyasi:</b> bullish kunda narx avval kun ochilish narxidan <b>pastga</b> tushadi (kunlik shamning pastki soyasi — manipulyatsiya), keyin yuqoriga ketib, high yaqinida yopiladi. Shuning uchun bullish kunda BUY ni <b>ochilish narxidan pastda</b> qidiramiz.</div>
+    </section>
+
+    <section>
+      <h2 id="judas">Judas swing</h2>
+      <p>Judas swing — London sessiyasi boshida (ba'zan Nyu-York ochilishida) sodir bo'ladigan yolg'on harakat. Nomi xiyonat ramzi Yahudodan olingan: narx bir tomonga "va'da beradi", treyderlarni kirishga undaydi, keyin keskin teskari buriladi.</p>
+      <div class="grid two">
+        <div class="panel">
+          <h4>🟢 Bullish kun</h4>
+          <ul class="clean">
+            <li>Osiyo diapazoni hosil bo'ladi.</li>
+            <li>London ochilishida narx <b>Osiyo low</b> ostiga tushadi (SSL sweep).</li>
+            <li>Olomon "pastga ketdi" deb sotadi — banklar sotib oladi.</li>
+            <li>MSS → narx Osiyo high va undan yuqoriga ketadi.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>🔴 Bearish kun</h4>
+          <ul class="clean">
+            <li>Osiyo diapazoni hosil bo'ladi.</li>
+            <li>London ochilishida narx <b>Osiyo high</b> ustiga chiqadi (BSL sweep).</li>
+            <li>Olomon "breakout" deb sotib oladi — banklar sotadi.</li>
+            <li>MSS → narx Osiyo low va undan pastga tushadi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="sessiyalar">Sessiyalar va Killzone lar (Toshkent vaqti)</h2>
+      <div class="sessions">
+        <div class="session" style="border-top-color:#8b97ab"><h4>🌏 Osiyo</h4><div class="time">06:00 – 10:00</div><p>Akkumulyatsiya. Diapazon hosil bo'ladi. Savdo qilish tavsiya etilmaydi — faqat high/low ni belgilang.</p></div>
+        <div class="session" style="border-top-color:#ef4444"><h4>🇬🇧 London Killzone</h4><div class="time">12:00 – 15:00</div><p>Manipulyatsiya va kunlik high/low ning ko'p qismi shu yerda hosil bo'ladi. Judas swing vaqti.</p></div>
+        <div class="session" style="border-top-color:#22c55e"><h4>🇺🇸 Nyu-York Killzone</h4><div class="time">17:00 – 20:00</div><p>Distribyutsiya yoki London harakatining davomi/burilishi. Eng katta hajm. 17:30 da AQSH yangiliklari.</p></div>
+        <div class="session" style="border-top-color:#f5b301"><h4>🔚 London yopilishi</h4><div class="time">20:00 – 22:00</div><p>Foyda olish, ko'pincha kunlik harakatning korreksiyasi. Yangi savdo uchun xavfli.</p></div>
+      </div>
+      <p class="muted" style="margin-top:10px">* Qishki vaqt (noyabr–mart). AQSH yozgi vaqtga o'tganda (mart–noyabr) barcha vaqtlar <b>1 soat erta</b> bo'ladi.</p>
+    </section>
+
+    <section>
+      <h2 id="haftalik">Haftalik profil</h2>
+      <p>Power of 3 haftalik grafikda ham ishlaydi. Odatda haftaning high yoki low i <b>dushanba–seshanba</b> kunlari hosil bo'ladi:</p>
+      <div class="timeline">
+        <div class="tl-item"><h4>Dushanba</h4><p>Akkumulyatsiya, tor diapazon. Ko'pincha hafta yo'nalishiga teskari kichik harakat.</p></div>
+        <div class="tl-item"><h4>Seshanba</h4><p>Manipulyatsiya: dushanba high/low i sweep qilinadi — haftalik high/low hosil bo'lishi ehtimoli yuqori.</p></div>
+        <div class="tl-item"><h4>Chorshanba – Payshanba</h4><p>Distribyutsiya: haftaning asosiy harakati. Eng yaxshi savdo kunlari.</p></div>
+        <div class="tl-item"><h4>Juma</h4><p>Foyda olish va korreksiya. NFP kunlari juda xavfli. Kichik risk yoki savdosiz.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="wyckoff">Wyckoff: akkumulyatsiya va distribyutsiya</h2>
+      <p>Richard Wyckoff 100 yil oldin "katta pul" (Composite Man) harakatini tasvirlagan. Uning modeli bank manipulyatsiyasining klassik ko'rinishi:</p>
+      <div class="chart-box" data-chart="WYCKOFF"></div>
+      <div class="table-wrap">
+        <table class="terms">
+          <tbody>
+            <tr><td>SC</td><td><b>Selling Climax</b> — panik sotuv, katta hajm. Banklar sotib olishni boshlaydi.</td></tr>
+            <tr><td>AR</td><td><b>Automatic Rally</b> — tez qaytish. Diapazonning yuqori chegarasini belgilaydi.</td></tr>
+            <tr><td>ST</td><td><b>Secondary Test</b> — SC darajasini qayta sinash, hajm kamroq.</td></tr>
+            <tr><td>SPRING</td><td>Diapazon pastidan yolg'on chiqish — oxirgi stoplar yig'iladi. <b>Asosiy kirish nuqtasi.</b></td></tr>
+            <tr><td>SOS</td><td><b>Sign of Strength</b> — diapazon yuqorisini kuchli buzish (BOS).</td></tr>
+            <tr><td>LPS</td><td><b>Last Point of Support</b> — buzilgan darajaga qaytish. Ikkinchi kirish nuqtasi.</td></tr>
+            <tr><td>UTAD</td><td>Distribyutsiyada Spring ning teskarisi — yuqoridan yolg'on chiqish (Upthrust After Distribution).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="turtle">Turtle Soup</h2>
+      <div class="chart-box" data-chart="TURTLE"></div>
+      <p>1980-yillarda mashhur "Turtle" treyderlari 20 kunlik high/low buzilganda breakout savdo qilgan. <b>Turtle Soup</b> — buning aksi: eski high/low dan yolg'on breakout bo'lgach, teskari tomonga kirish. Breakout savdogarlarining stoplari bizning yoqilg'imiz.</p>
+      <ul class="clean">
+        <li><b>BUY:</b> narx eski low ostiga tushib, qaytib daraja ustida yopildi → BUY, stop sweep low ostida.</li>
+        <li><b>SELL:</b> narx eski high ustiga chiqib, qaytib daraja ostida yopildi → SELL, stop sweep high ustida.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="smt">SMT divergensiya</h2>
+      <p><b>Smart Money Technique</b> — o'zaro bog'liq aktivlar o'rtasidagi kelishmovchilik. Masalan, EURUSD yangi low qildi (stoplar olindi), lekin GBPUSD oldingi low ini buzmadi. Bu — EURUSD dagi pastga harakat manipulyatsiya bo'lganini va banklar sotib olayotganini ko'rsatadi.</p>
+      <div class="grid three">
+        <div class="panel"><h4>Forex</h4><p>EURUSD ↔ GBPUSD<br>EURUSD ↔ DXY (teskari)</p></div>
+        <div class="panel"><h4>Indekslar</h4><p>NAS100 ↔ S&amp;P500 ↔ US30</p></div>
+        <div class="panel"><h4>Kripto / Metall</h4><p>BTC ↔ ETH<br>XAUUSD ↔ XAGUSD</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="strategiya">To'liq strategiya: London Judas Swing</h2>
+      <p>Quyida barcha tushunchalarni birlashtirgan tayyor savdo modeli. Misol — bearish kun (SELL).</p>
+      <div class="chart-box" data-chart="BANK_SELL"></div>
+      <div class="grid two">
+        <div class="panel">
+          <h4>📋 Qoidalar</h4>
+          <ol class="steps">
+            <li><b>Kunlik bias:</b> H4/D1 da yo'nalishni aniqlang. Misolda — pastga (narx Premium da, D1 bearish FVG dan qaytdi).</li>
+            <li><b>Osiyo diapazoni:</b> 06:00–10:00 high va low ni belgilang.</li>
+            <li><b>Manipulyatsiyani kuting:</b> London Killzone (12:00–15:00) da narx Osiyo <b>high</b> ustiga chiqib, BSL ni yig'sin.</li>
+            <li><b>MSS:</b> M5/M15 da narx kuchli displacement bilan oxirgi swing low ni tana bilan buzsin.</li>
+            <li><b>Kirish:</b> displacement ichidagi FVG yoki bearish OB ga qaytishda SELL limit.</li>
+            <li><b>Stop Loss:</b> Judas swing high (manipulyatsiya cho'qqisi) ustida.</li>
+            <li><b>Take Profit:</b> TP1 — Osiyo low; TP2 — PDL yoki keyingi SSL.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h4>🚫 Savdo qilmang, agar...</h4>
+          <ul class="clean">
+            <li>Osiyo diapazoni juda keng (masalan, EURUSD da 40+ pip) — manipulyatsiya allaqachon bo'lgan.</li>
+            <li>Sweep dan keyin MSS bo'lmadi — narx shunchaki trendda davom etmoqda.</li>
+            <li>Sweep bias ga mos kelmaydi (bearish kunda Osiyo low sweep qilindi).</li>
+            <li>Yuqori ta'sirli yangilik (NFP, CPI, FOMC) 30 daqiqa ichida.</li>
+            <li>Killzone tugagan — kech kirish yomon RR beradi.</li>
+          </ul>
+          <h4 style="margin-top:16px">📈 Savdo boshqaruvi</h4>
+          <ul class="clean">
+            <li>1R da stopni zararsizlikka ko'chiring.</li>
+            <li>TP1 da 50% yoping, qolganini TP2 ga qoldiring.</li>
+            <li>London yopilishigacha (20:00) yopilmagan savdoni qayta ko'rib chiqing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="yangiliklar">Yangiliklar va manipulyatsiya</h2>
+      <p>Muhim yangiliklar (NFP, CPI, FOMC) paytida narx ko'pincha <b>ikki tomonni ham</b> sweep qiladi: avval bir tomondagi stoplarni yig'adi, keyin keskin teskari harakat qiladi. Bu "whipsaw" deyiladi.</p>
+      <div class="callout warn">⚠️ Yangilikdan oldin pozitsiya ochmang. Yangilik chiqqandan keyin <b>15–30 daqiqa</b> kuting — sweep tugagach, MSS va FVG paydo bo'lganda oddiy qoidalar bo'yicha kiring.</div>
+    </section>
+
+    <section>
+      <h2 id="checklist">Tekshiruv ro'yxati</h2>
+      <div class="panel">
+        <div id="checklist" class="checklist"></div>
+        <div class="progress"><div id="checkBar"></div></div>
+        <p id="checkStatus" class="check-status"></p>
+        <button class="btn btn-ghost small" id="checkReset">Tozalash</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="xatolar">Ko'p uchraydigan xatolar</h2>
+      <div class="callout warn">
+        <ul class="clean">
+          <li>Har bir soyani "manipulyatsiya" deb, tasdiqsiz teskari savdo qilish.</li>
+          <li>O'z stopingizni aniq equal highs/lows ning aynan ortiga qo'yish — siz ham likvidlik bo'lasiz.</li>
+          <li>Kunlik bias siz faqat sweep ga qarab savdo qilish.</li>
+          <li>Osiyo sessiyasida, diapazon ichida savdo qilish.</li>
+          <li>Har kuni Judas swing kutish — ba'zi kunlar trend kuni bo'ladi va manipulyatsiya bo'lmaydi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="faq">Ko'p beriladigan savollar</h2>
+      <details class="faq"><summary>Banklar haqiqatan ham mening stopimni ko'radimi?</summary><div>Ular sizning shaxsiy stopingizni emas, buyurtmalar <b>to'plamini</b> ko'radi yoki taxmin qiladi. Olomon stoplarni bir xil joylarga (aniq high/low ortiga) qo'yadi — likvidlik o'sha yerda bo'ladi.</div></details>
+      <details class="faq"><summary>O'z stopimni ovlanishdan qanday himoya qilaman?</summary><div>Stopni aniq darajaning ortiga emas, <b>sweep bo'lishi mumkin bo'lgan joydan keyin</b> — strukturaviy nuqtadan (manipulyatsiya high/low, OB tashqarisi) tashqariga qo'ying. Yoki sweep sodir bo'lishini kutib, keyin kiring.</div></details>
+      <details class="faq"><summary>Bu strategiya kriptovalyutada ishlaydimi?</summary><div>Ha, lekin kripto 24/7 savdo qilinadi. Sessiya vaqtlari baribir muhim — eng katta harakatlar London va Nyu-York vaqtida bo'ladi. Haftalik ochilish (dushanba 05:00 Toshkent) va CME gaplariga e'tibor bering.</div></details>
+      <details class="faq"><summary>Har kuni AMD bo'ladimi?</summary><div>Yo'q. Taxminan 60–70% kunlar shu modelga mos keladi. Qolganlari — trend kunlari (manipulyatsiyasiz) yoki diapazon kunlari. Shart bajarilmasa, savdo qilmaslik ham pozitsiya.</div></details>
+    </section>
+
+  </main>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/charts.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/layout.js?v=2"></script>
+<script src="js/checklist.js?v=2"></script>
+<script>
+  renderCharts();
+  initChecklist('bank-checklist', [
+    "Kunlik bias (H4/D1) aniqlandi",
+    "Osiyo diapazoni high va low belgilandi",
+    "Killzone vaqti (London 12:00–15:00 yoki NY 17:00–20:00)",
+    "Bias ga mos tomondagi likvidlik sweep qilindi (Judas swing)",
+    "Sweep dan keyin displacement va MSS bor",
+    "Kirish uchun FVG / OB belgilandi",
+    "Stop Loss manipulyatsiya high/low tashqarisida",
+    "TP qarama-qarshi likvidlikda, RR kamida 1:2",
+    "30 daqiqa ichida muhim yangilik yo'q",
+  ]);
+</script>
+</body>
+</html>

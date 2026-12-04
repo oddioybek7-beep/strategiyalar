@@ -3,335 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Treyding strategiyalari — Yapon shamlari, Order Block, FVG</title>
-  <meta name="description" content="Yapon shamlari, Order Block va Fair Value Gap (FVG) treyding strategiyalari o'zbek tilida.">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Treyding strategiyalari — Yapon shamlari, Order Block, FVG, Bank manipulyatsiyasi</title>
+  <meta name="description" content="Yapon shamlari, Order Block, Fair Value Gap (FVG) va bank manipulyatsiyasi treyding strategiyalari o'zbek tilida.">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
-
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a href="#bosh" class="logo">📈 Strategiyalar</a>
-    <button class="menu-btn" aria-label="Menyu" onclick="document.body.classList.toggle('nav-open')">☰</button>
-    <nav class="nav">
-      <a href="#shamlar">Yapon shamlari</a>
-      <a href="#orderblock">Order Block</a>
-      <a href="#fvg">FVG</a>
-      <a href="#strategiya">Strategiya</a>
-      <a href="#risk">Risk</a>
-      <a href="#mashq">Mashq</a>
-    </nav>
-  </div>
-</header>
+<div id="header"></div>
 
 <main>
-
-  <!-- HERO -->
-  <section id="bosh" class="hero">
+  <section class="hero">
     <div class="container hero-inner">
       <div>
         <h1>Treyding strategiyalari</h1>
-        <p class="lead">Yapon shamlari, <b>Order Block</b> va <b>Fair Value Gap (FVG)</b> — bozorni o'qish va aniq kirish nuqtalarini topish uchun to'liq qo'llanma.</p>
+        <p class="lead">Yapon shamlari, <b>Order Block</b>, <b>Fair Value Gap</b> va <b>bank manipulyatsiyasi</b> — bozorni yirik o'yinchilar ko'zi bilan o'qish va aniq kirish nuqtalarini topish uchun to'liq qo'llanma.</p>
         <div class="hero-btns">
-          <a href="#shamlar" class="btn btn-primary">O'rganishni boshlash</a>
-          <a href="#strategiya" class="btn btn-ghost">Tayyor strategiya</a>
+          <a href="shamlar.html" class="btn btn-primary">O'rganishni boshlash</a>
+          <a href="manipulyatsiya.html" class="btn btn-ghost">🏦 Bank manipulyatsiyasi</a>
         </div>
       </div>
-      <div class="hero-chart" id="heroChart"></div>
+      <div class="hero-chart chart-box" data-chart="HERO"></div>
     </div>
   </section>
 
-  <!-- SHAM ASOSLARI -->
-  <section id="shamlar" class="section">
+  <section class="section">
     <div class="container">
-      <h2>🕯️ Yapon shamlari</h2>
-      <p class="section-lead">Har bir sham ma'lum vaqt oralig'idagi narx harakatini ko'rsatadi: <b>ochilish (Open)</b>, <b>eng yuqori (High)</b>, <b>eng past (Low)</b> va <b>yopilish (Close)</b>.</p>
-
-      <div class="anatomy">
-        <div class="anatomy-chart" id="anatomyChart"></div>
-        <div class="anatomy-text">
-          <h3>Sham tuzilishi</h3>
-          <ul class="clean">
-            <li><span class="dot bull"></span><b>Yashil (bullish) sham</b> — yopilish ochilishdan yuqori. Xaridorlar kuchli.</li>
-            <li><span class="dot bear"></span><b>Qizil (bearish) sham</b> — yopilish ochilishdan past. Sotuvchilar kuchli.</li>
-            <li><b>Tana (body)</b> — Open va Close orasidagi qism. Katta tana = kuchli harakat.</li>
-            <li><b>Soya / pilik (wick)</b> — High va Low gacha bo'lgan ingichka chiziqlar. Uzun soya = o'sha tomonda narx rad etilgan.</li>
-          </ul>
-          <div class="note">💡 Sham patterni <b>yolg'iz o'zi signal emas</b>. U kuchli darajada (support/resistance, Order Block, FVG) paydo bo'lsa va keyingi sham tasdiqlasa, ishonchliligi oshadi.</div>
-        </div>
-      </div>
-
-      <h3 class="mt">Asosiy sham patternlari</h3>
-      <div class="filters" id="patternFilters">
-        <button class="chip active" data-f="all">Hammasi</button>
-        <button class="chip" data-f="bullish">🟢 Bullish (o'sish)</button>
-        <button class="chip" data-f="bearish">🔴 Bearish (tushish)</button>
-        <button class="chip" data-f="neutral">⚪ Neytral</button>
-      </div>
-      <div class="grid cards" id="patternGrid"></div>
+      <h2>📚 Bo'limlar</h2>
+      <p class="section-lead">Har bir strategiya alohida sahifada — grafiklar, qoidalar, misollar va ko'p uchraydigan xatolar bilan. Kerakli bo'limni tanlang.</p>
+      <div class="grid home-cards" id="homeCards"></div>
     </div>
   </section>
 
-  <!-- ORDER BLOCK -->
-  <section id="orderblock" class="section alt">
+  <section class="section alt">
     <div class="container">
-      <h2>🧱 Order Block (OB)</h2>
-      <p class="section-lead"><b>Order Block</b> — yirik ishtirokchilar (banklar, fondlar) katta buyurtmalarni joylashtirgan narx zonasi. Bu kuchli impuls harakatdan <b>oldingi oxirgi qarama-qarshi sham</b>. Narx ko'pincha shu zonaga qaytib, undan qaytadi.</p>
-
-      <div class="grid two">
-        <div class="panel">
-          <h3><span class="tag bull">Bullish OB</span></h3>
-          <div class="chart-box" id="obBull"></div>
-          <p>Kuchli ko'tarilishdan oldingi <b>oxirgi qizil sham</b>. Narx bu zonaga qaytganda <b>BUY</b> imkoniyati qidiriladi.</p>
-        </div>
-        <div class="panel">
-          <h3><span class="tag bear">Bearish OB</span></h3>
-          <div class="chart-box" id="obBear"></div>
-          <p>Kuchli tushishdan oldingi <b>oxirgi yashil sham</b>. Narx bu zonaga qaytganda <b>SELL</b> imkoniyati qidiriladi.</p>
-        </div>
-      </div>
-
-      <div class="grid three mt">
-        <div class="panel">
-          <h4>1. Qanday aniqlash</h4>
-          <ul class="clean">
-            <li>Kuchli, katta tanali impuls (displacement) bo'lishi kerak.</li>
-            <li>Impuls <b>struktura buzilishini (BOS)</b> hosil qilishi kerak — oldingi swing high/low yangilanadi.</li>
-            <li>Impulsdan oldingi oxirgi qarama-qarshi sham — OB.</li>
-            <li>Ko'pincha OB yonida FVG ham bo'ladi — bu kuchli tasdiq.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h4>2. Zonani belgilash</h4>
-          <ul class="clean">
-            <li><b>Bullish OB:</b> shamning Low dan Open (yoki High) gacha.</li>
-            <li><b>Bearish OB:</b> shamning High dan Open (yoki Low) gacha.</li>
-            <li><b>Mean Threshold</b> — OB ning 50% darajasi. Narx undan o'tib yopilsa, OB kuchsizlanadi.</li>
-            <li>Faqat <b>"tegilmagan" (unmitigated)</b> OB larni ishlating.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h4>3. Savdo qoidalari</h4>
-          <ul class="clean">
-            <li><b>Kirish:</b> narx OB zonasiga qaytganda (limit order yoki kichik TF da tasdiq).</li>
-            <li><b>Stop Loss:</b> OB ning narigi chetidan biroz tashqarida.</li>
-            <li><b>Take Profit:</b> keyingi likvidlik (oldingi high/low) yoki 1:2–1:3 RR.</li>
-            <li>Yuqori timeframe trendi bilan bir yo'nalishda savdo qiling.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid two mt">
-        <div class="panel">
-          <h4>🔁 Breaker Block</h4>
-          <p>Narx Order Block ni <b>buzib o'tib</b> yopilsa, u o'z vazifasini yo'qotadi va qarama-qarshi rolga o'tadi. Masalan, buzilgan bullish OB endi <b>qarshilik</b> (bearish breaker) bo'lib ishlaydi.</p>
-        </div>
-        <div class="panel">
-          <h4>⚠️ Ko'p uchraydigan xatolar</h4>
-          <ul class="clean">
-            <li>Har bir qarama-qarshi shamni OB deb hisoblash (BOS va impulssiz).</li>
-            <li>Allaqachon tegilgan (mitigated) OB dan qayta savdo qilish.</li>
-            <li>Yuqori timeframe trendiga qarshi savdo qilish.</li>
-          </ul>
-        </div>
-      </div>
+      <h2>🗺️ O'rganish yo'l xaritasi</h2>
+      <p class="section-lead">Yangi boshlovchi bo'lsangiz, bo'limlarni shu tartibda o'rganing — har biri oldingisiga tayanadi.</p>
+      <div class="roadmap" id="roadmap"></div>
     </div>
   </section>
 
-  <!-- FVG -->
-  <section id="fvg" class="section">
-    <div class="container">
-      <h2>⚡ Fair Value Gap (FVG)</h2>
-      <p class="section-lead"><b>FVG (Imbalance)</b> — 3 ta sham ketma-ketligida 1-shamning soyasi bilan 3-shamning soyasi bir-birini qoplamaydigan bo'shliq. Bu narx juda tez harakatlanib, bir tomonlama buyurtmalar ko'p bo'lganini bildiradi. Bozor ko'pincha bu "adolatsiz" zonani to'ldirish uchun qaytadi.</p>
-
-      <div class="grid two">
-        <div class="panel">
-          <h3><span class="tag bull">Bullish FVG</span></h3>
-          <div class="chart-box" id="fvgBull"></div>
-          <p>1-shamning <b>High</b> i va 3-shamning <b>Low</b> i orasidagi bo'shliq. Narx qaytganda <b>support</b> vazifasini bajaradi.</p>
-        </div>
-        <div class="panel">
-          <h3><span class="tag bear">Bearish FVG</span></h3>
-          <div class="chart-box" id="fvgBear"></div>
-          <p>1-shamning <b>Low</b> i va 3-shamning <b>High</b> i orasidagi bo'shliq. Narx qaytganda <b>qarshilik</b> vazifasini bajaradi.</p>
-        </div>
-      </div>
-
-      <div class="grid three mt">
-        <div class="panel">
-          <h4>📐 Qoida</h4>
-          <ul class="clean">
-            <li><b>Bullish:</b> 3-sham Low &gt; 1-sham High</li>
-            <li><b>Bearish:</b> 3-sham High &lt; 1-sham Low</li>
-            <li>2-sham — katta tanali impuls sham.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h4>🎯 Consequent Encroachment (CE)</h4>
-          <p>FVG ning <b>50%</b> darajasi. Eng aniq kirish nuqtasi ko'pincha shu yerda. Narx CE dan o'tib, FVG ni to'liq yopib yopilsa — FVG kuchsiz.</p>
-        </div>
-        <div class="panel">
-          <h4>🔄 Inverse FVG (IFVG)</h4>
-          <p>Narx FVG ni <b>tana bilan to'liq yopib o'tsa</b>, u qarama-qarshi rolga o'tadi: bullish FVG → qarshilik, bearish FVG → support.</p>
-        </div>
-      </div>
-
-      <div class="panel mt">
-        <h4>FVG bilan savdo qilish bosqichlari</h4>
-        <ol class="steps">
-          <li>Yuqori timeframe (H4/D1) da trend yo'nalishini aniqlang.</li>
-          <li>Trend yo'nalishidagi kuchli impulsdan keyin hosil bo'lgan FVG ni belgilang.</li>
-          <li>Narx FVG ga qaytishini kuting — limit orderni FVG chetiga yoki CE (50%) ga qo'ying.</li>
-          <li>Stop Loss — FVG hosil qilgan impulsning boshlanish nuqtasidan (1-sham Low/High) tashqarida.</li>
-          <li>Take Profit — oldingi swing high/low (likvidlik) yoki kamida 1:2 RR.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- STRATEGIYA -->
-  <section id="strategiya" class="section alt">
-    <div class="container">
-      <h2>🎯 Kombinatsiyalangan strategiya: Likvidlik + OB + FVG</h2>
-      <p class="section-lead">Eng kuchli setaplar bir nechta tushuncha bir joyda kesishganda paydo bo'ladi. Quyidagi model Smart Money (SMC/ICT) yondashuviga asoslangan.</p>
-
+  <section class="section">
+    <div class="container grid three">
       <div class="panel">
-        <div class="chart-box wide" id="comboChart"></div>
-        <div class="legend">
-          <span><i class="lg lq"></i>Likvidlik (Equal lows)</span>
-          <span><i class="lg ob"></i>Order Block</span>
-          <span><i class="lg fv"></i>FVG</span>
-          <span><i class="lg bs"></i>BOS</span>
-          <span><i class="lg en"></i>Kirish / SL / TP</span>
-        </div>
+        <h4>🎯 Nima uchun bu strategiyalar?</h4>
+        <p>Bozor narxini asosan banklar, fondlar va market-meykerlar harakatlantiradi. Order Block, FVG va likvidlik tushunchalari ularning izlarini grafikda ko'rishga yordam beradi.</p>
       </div>
-
-      <div class="grid two mt">
-        <div class="panel">
-          <h4>📋 Bosqichma-bosqich (BUY misolida)</h4>
-          <ol class="steps">
-            <li><b>Kontekst:</b> H4/D1 da trend yuqoriga yoki narx kuchli support/discount zonasida.</li>
-            <li><b>Likvidlik olinishi (Sweep):</b> narx teng past nuqtalar (equal lows) ostiga tushib, stop-losslarni yig'adi va tezda qaytadi.</li>
-            <li><b>Displacement + BOS:</b> kuchli yashil shamlar oxirgi swing high ni buzadi.</li>
-            <li><b>Zonalarni belgilash:</b> impuls ichidagi FVG va undan oldingi Order Block.</li>
-            <li><b>Kirish:</b> narx FVG / OB ga qaytganda (CE darajasida limit).</li>
-            <li><b>Stop Loss:</b> sweep qilingan past nuqta (OB Low) ostida.</li>
-            <li><b>Take Profit:</b> qarama-qarshi likvidlik — oldingi high lar; minimal 1:2 RR.</li>
-          </ol>
-        </div>
-        <div class="panel">
-          <h4>✅ Kirishdan oldin tekshiruv ro'yxati</h4>
-          <div id="checklist" class="checklist"></div>
-          <div class="progress"><div id="checkBar"></div></div>
-          <p id="checkStatus" class="check-status"></p>
-          <button class="btn btn-ghost small" id="checkReset">Tozalash</button>
-        </div>
+      <div class="panel">
+        <h4>📊 Qaysi bozorlarda ishlaydi?</h4>
+        <p>Forex (EURUSD, GBPUSD), oltin (XAUUSD), indekslar (NAS100, US30) va kriptovalyutalar (BTC, ETH) — likvidligi yuqori har qanday bozorda.</p>
       </div>
-
-      <div class="grid three mt">
-        <div class="panel">
-          <h4>⏰ Eng yaxshi vaqtlar (Toshkent vaqti)</h4>
-          <ul class="clean">
-            <li><b>London sessiyasi:</b> ~12:00 – 15:00</li>
-            <li><b>Nyu-York sessiyasi:</b> ~17:00 – 20:00</li>
-            <li>Osiyo sessiyasi high/low — kunduzgi likvidlik maqsadi.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h4>🧭 Timeframe tanlash</h4>
-          <ul class="clean">
-            <li><b>Swing:</b> D1 → H4 → H1</li>
-            <li><b>Intraday:</b> H4 → H1 → M15</li>
-            <li><b>Scalping:</b> H1 → M15 → M1/M5</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h4>🕯️ Shamlar bilan tasdiqlash</h4>
-          <p>Narx OB/FVG ga yetganda kichik timeframe da <b>Bullish Engulfing, Hammer, Morning Star</b> (BUY) yoki <b>Bearish Engulfing, Shooting Star, Evening Star</b> (SELL) paydo bo'lishi kirishni tasdiqlaydi.</p>
-        </div>
+      <div class="panel">
+        <h4>🧪 Qanday boshlash kerak?</h4>
+        <p>Nazariyani o'rganing → tarixiy grafiklarda (backtest) misollar toping → demo hisobda 1–2 oy savdo qiling → kichik real hisob bilan boshlang.</p>
       </div>
     </div>
   </section>
-
-  <!-- RISK -->
-  <section id="risk" class="section">
-    <div class="container">
-      <h2>🛡️ Risk menejment</h2>
-      <p class="section-lead">Eng yaxshi strategiya ham risk nazoratisiz hisobni yo'qotadi. Bitta savdoda hisobning <b>1–2%</b> dan ko'pini xavf ostiga qo'ymang.</p>
-
-      <div class="grid two">
-        <div class="panel">
-          <h4>🧮 Pozitsiya hajmi kalkulyatori</h4>
-          <form id="calc" class="calc" onsubmit="return false">
-            <label>Hisob balansi ($)<input type="number" id="cBal" value="1000" min="0" step="any"></label>
-            <label>Risk (%)<input type="number" id="cRisk" value="1" min="0" step="any"></label>
-            <label>Kirish narxi<input type="number" id="cEntry" value="1.0850" step="any"></label>
-            <label>Stop Loss narxi<input type="number" id="cSL" value="1.0820" step="any"></label>
-            <label>Risk : Reward (1 : X)<input type="number" id="cRR" value="2" min="0" step="any"></label>
-            <label>Bozor turi
-              <select id="cType">
-                <option value="forex">Forex (standart lot = 100 000)</option>
-                <option value="units">Kripto / Aksiya (dona)</option>
-                <option value="gold">Oltin XAUUSD (1 lot = 100 oz)</option>
-              </select>
-            </label>
-          </form>
-          <div class="calc-out" id="calcOut"></div>
-        </div>
-        <div class="panel">
-          <h4>📌 Oltin qoidalar</h4>
-          <ul class="clean">
-            <li>Har bir savdoda <b>Stop Loss</b> majburiy.</li>
-            <li>Minimal <b>1:2 Risk/Reward</b> — 40% yutuq bilan ham foydada bo'lasiz.</li>
-            <li>Kunlik maksimal zarar: hisobning <b>3–5%</b>. Yetganda — savdoni to'xtating.</li>
-            <li>Ketma-ket 2–3 ta zarardan keyin tanaffus qiling.</li>
-            <li>Har bir savdoni <b>jurnalga</b> yozing: sabab, kirish, chiqish, xulosa.</li>
-            <li>Yangi strategiyani avval <b>demo hisobda</b> sinab ko'ring.</li>
-          </ul>
-          <div class="rr-table">
-            <table>
-              <thead><tr><th>RR</th><th>Foydaga chiqish uchun kerakli yutuq %</th></tr></thead>
-              <tbody>
-                <tr><td>1 : 1</td><td>&gt; 50%</td></tr>
-                <tr><td>1 : 2</td><td>&gt; 33%</td></tr>
-                <tr><td>1 : 3</td><td>&gt; 25%</td></tr>
-                <tr><td>1 : 4</td><td>&gt; 20%</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MASHQ -->
-  <section id="mashq" class="section alt">
-    <div class="container">
-      <h2>🧠 Mashq: patternni toping</h2>
-      <p class="section-lead">Grafikda <span class="hl">ajratilgan</span> shamlar qaysi pattern ekanini aniqlang.</p>
-      <div class="panel quiz">
-        <div class="quiz-head">
-          <span>Ball: <b id="qScore">0</b> / <b id="qTotal">0</b></span>
-          <button class="btn btn-ghost small" id="qNext">Keyingi ➜</button>
-        </div>
-        <div class="chart-box" id="qChart"></div>
-        <div class="quiz-opts" id="qOpts"></div>
-        <p class="quiz-msg" id="qMsg"></p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>⚠️ <b>Ogohlantirish:</b> ushbu sayt faqat ta'limiy maqsadda. Bu moliyaviy maslahat emas. Treyding yuqori xavfga ega — yo'qotishga tayyor bo'lmagan mablag' bilan savdo qilmang.</p>
-    <p class="muted">© 2026 Strategiyalar</p>
-  </div>
-</footer>
+<div id="footer"></div>
 
-<script src="js/charts.js"></script>
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<script src="js/charts.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/layout.js?v=2"></script>
+<script>
+  renderCharts();
+  const list = PAGES.filter(p => p.nav !== false);
+  document.getElementById('homeCards').innerHTML = list.map((p, i) => `
+    <a href="${p.href}" class="panel hcard ${p.href === 'manipulyatsiya.html' ? 'new' : ''}">
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="ico">${p.icon}</span>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <span class="go">Bo'limga kirish →</span>
+    </a>`).join('');
+  document.getElementById('roadmap').innerHTML = list.map(p => `<a href="${p.href}">${p.icon} ${p.title}</a>`).join('');
+</script>
 </body>
 </html>

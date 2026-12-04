@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Block — Strategiyalar</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Bosh sahifa</a> / Order Block</div>
+    <h1>🧱 Order Block strategiyasi</h1>
+    <p class="lead">Order Block — banklar va yirik fondlar katta buyurtmalarini joylashtirgan narx zonasi. Narx bu zonalarga qaytishga moyil, chunki u yerda bajarilmay qolgan buyurtmalar bor.</p>
+    <div class="meta"><span>📶 Daraja: O'rta</span><span>⏱️ O'qish: ~30 daqiqa</span><span>🧭 Smart Money Concepts (SMC)</span></div>
+  </div>
+</section>
+
+<div class="container page-layout">
+  <aside class="toc" id="toc"></aside>
+  <main class="content">
+
+    <section>
+      <h2 id="nima">Order Block nima va nega ishlaydi?</h2>
+      <p>Bank bir vaqtning o'zida milliardlab dollarlik pozitsiya ochmoqchi bo'lsa, bozorda buncha qarama-qarshi buyurtma bo'lmaydi. Shuning uchun u buyurtmani <b>bo'laklarga bo'lib</b>, ma'lum narx oralig'ida yig'adi. Yig'ish tugagach, narx kuchli impuls bilan harakatlanadi.</p>
+      <p>Impulsdan oldingi <b>oxirgi qarama-qarshi sham</b> — bu yig'ish zonasi, ya'ni <b>Order Block</b>. Buyurtmalarning bir qismi bajarilmay qolgani uchun bank narxni shu zonaga qaytarib, qolgan pozitsiyasini to'ldiradi (<b>mitigation</b>). Biz aynan shu qaytishda savdoga kiramiz.</p>
+      <div class="callout info">💡 Oddiy qilib aytganda: <b>Order Block = katta pul izi</b>. Biz bankka qarshi emas, u bilan bir tomonda savdo qilamiz.</div>
+    </section>
+
+    <section>
+      <h2 id="struktura">Bozor strukturasi: BOS va CHoCH</h2>
+      <p>Order Block ni topishdan oldin bozor yo'nalishini bilish kerak. Buni <b>struktura</b> orqali aniqlaymiz:</p>
+      <div class="chart-box" data-chart="STRUCTURE"></div>
+      <div class="grid two">
+        <div class="panel">
+          <h4>📈 O'sish trendi</h4>
+          <ul class="clean">
+            <li><b>HH (Higher High)</b> — har bir yangi cho'qqi oldingisidan yuqori.</li>
+            <li><b>HL (Higher Low)</b> — har bir yangi pastlik oldingisidan yuqori.</li>
+            <li><b>BOS (Break of Structure)</b> — oxirgi HH ning tana bilan buzilishi. Trend davom etmoqda.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>🔄 Trend o'zgarishi</h4>
+          <ul class="clean">
+            <li><b>CHoCH (Change of Character)</b> — o'sish trendida oxirgi HL ning buzilishi. Birinchi burilish belgisi.</li>
+            <li><b>MSS (Market Structure Shift)</b> — kuchli displacement bilan bo'lgan CHoCH. Ancha ishonchli.</li>
+            <li>CHoCH dan keyin hosil bo'lgan OB — yangi trendning birinchi kirish nuqtasi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warn">⚠️ Struktura buzilishi faqat <b>sham tanasi</b> darajadan o'tib yopilganda hisoblanadi. Faqat soya bilan o'tish — bu ko'pincha likvidlik olish (sweep), BOS emas.</div>
+    </section>
+
+    <section>
+      <h2 id="turlar">Bullish va Bearish Order Block</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h3><span class="tag bull">Bullish OB</span></h3>
+          <div class="chart-box" data-chart="OB_BULL"></div>
+          <p>Kuchli ko'tarilish va BOS dan oldingi <b>oxirgi qizil sham</b>. Narx qaytganda <b>BUY</b> qidiriladi.</p>
+        </div>
+        <div class="panel">
+          <h3><span class="tag bear">Bearish OB</span></h3>
+          <div class="chart-box" data-chart="OB_BEAR"></div>
+          <p>Kuchli tushish va BOS dan oldingi <b>oxirgi yashil sham</b>. Narx qaytganda <b>SELL</b> qidiriladi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="mezonlar">Haqiqiy Order Block mezonlari</h2>
+      <p>Har bir qarama-qarshi sham Order Block emas. Sifatli OB quyidagi shartlarga javob beradi — qancha ko'p bo'lsa, shuncha kuchli:</p>
+      <div class="table-wrap">
+        <table class="terms">
+          <thead><tr><th>Mezon</th><th>Izoh</th><th>Majburiy?</th></tr></thead>
+          <tbody>
+            <tr><td>Displacement</td><td>OB dan keyin katta tanali, kuchli impuls shamlar bo'lishi kerak.</td><td>✅ Ha</td></tr>
+            <tr><td>BOS / MSS</td><td>Impuls struktura darajasini tana bilan buzishi kerak.</td><td>✅ Ha</td></tr>
+            <tr><td>Tegilmagan</td><td>Narx hali OB ga qaytmagan (unmitigated). Birinchi teginish eng kuchli.</td><td>✅ Ha</td></tr>
+            <tr><td>FVG mavjudligi</td><td>Impuls ichida FVG qoldirgan — bu imbalans va kuchli tasdiq.</td><td>⭐ Kuchaytiradi</td></tr>
+            <tr><td>Likvidlik olgan</td><td>OB hosil bo'lishidan oldin narx swing low/high ni sweep qilgan.</td><td>⭐ Kuchaytiradi</td></tr>
+            <tr><td>HTF yo'nalishi</td><td>Yuqori timeframe trendi bilan bir yo'nalishda.</td><td>⭐ Kuchaytiradi</td></tr>
+            <tr><td>To'g'ri zona</td><td>Bullish OB — Discount da, Bearish OB — Premium da.</td><td>⭐ Kuchaytiradi</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="belgilash">Zonani belgilash va aniqlashtirish</h2>
+      <div class="grid three">
+        <div class="panel">
+          <h4>📏 To'liq sham (wick)</h4>
+          <p>OB shamining High dan Low gacha. Kengroq zona — kirish ehtimoli yuqori, lekin stop kattaroq.</p>
+        </div>
+        <div class="panel">
+          <h4>📐 Tana (body)</h4>
+          <p>Faqat Open va Close orasi. Torroq zona — RR yaxshiroq, lekin narx yetmasligi mumkin.</p>
+        </div>
+        <div class="panel">
+          <h4>⚖️ Mean Threshold</h4>
+          <p>OB ning 50% darajasi. Narx tana bilan undan o'tib yopilsa, OB kuchsizlangan hisoblanadi.</p>
+        </div>
+      </div>
+      <h3>Multi-timeframe aniqlashtirish (refinement)</h3>
+      <p>H4 dagi OB odatda katta bo'ladi va stop ham katta bo'ladi. Aniqlashtirish uchun:</p>
+      <ol class="steps">
+        <li>H4 da OB ni belgilang.</li>
+        <li>M15 ga o'ting va shu zona ichidagi OB ni toping.</li>
+        <li>Kirishni M15 OB ga, stopni esa M15 OB tashqarisiga qo'ying — RR 1:2 dan 1:5+ gacha oshadi.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="premium">Premium va Discount zonalari</h2>
+      <p>Swing low dan swing high gacha Fibonacci torting. <b>50% (Equilibrium)</b> dan yuqorisi — <b>Premium</b> (qimmat), pasti — <b>Discount</b> (arzon). Banklar arzon sotib olib, qimmat sotadi — biz ham shunday qilamiz.</p>
+      <div class="chart-box" data-chart="PREMIUM"></div>
+      <div class="callout ok">✅ Eng kuchli BUY setaplari: <b>Discount</b> zonasidagi bullish OB, ayniqsa <b>OTE</b> (Optimal Trade Entry: 62%–79% Fibonacci) darajasida.</div>
+    </section>
+
+    <section>
+      <h2 id="maxsus">Maxsus bloklar</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h4>🔁 Breaker Block</h4>
+          <div class="chart-box" data-chart="BREAKER"></div>
+          <p>Narx OB ni tana bilan buzib o'tsa, u qarama-qarshi rolga o'tadi. Buzilgan bullish OB → qarshilik. Ko'pincha likvidlik olingandan keyin hosil bo'ladi va juda kuchli ishlaydi.</p>
+        </div>
+        <div class="panel">
+          <h4>Boshqa turlar</h4>
+          <ul class="clean">
+            <li><b>Mitigation Block</b> — Breaker ga o'xshash, lekin oldin likvidlik olinmagan (failure swing). Biroz kuchsizroq.</li>
+            <li><b>Rejection Block</b> — uzun soyali sham. Zona soyaning o'zi (tana chetidan soya uchigacha).</li>
+            <li><b>Propulsion Block</b> — mavjud OB ga tegib, undan keyin yangi impuls bergan sham. Trend davomida qo'shimcha kirish.</li>
+            <li><b>Vacuum Block</b> — narxdagi gap (bo'shliq) zonasi, ko'pincha yangilik yoki hafta ochilishida.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="kirish">Kirish modellari</h2>
+      <div class="grid three">
+        <div class="panel">
+          <h4>⚡ Agressiv</h4>
+          <p><b>Limit order</b> OB ning yuqori chegarasiga (bullish). Tez kirish, eng yaxshi narx, lekin tasdiqsiz.</p>
+          <p class="muted">Kuchli HTF kontekstda mos.</p>
+        </div>
+        <div class="panel">
+          <h4>🎯 Muvozanatli</h4>
+          <p>Limit order <b>Mean Threshold (50%)</b> ga. Yaxshiroq RR, lekin narx yetib kelmasligi mumkin.</p>
+          <p class="muted">Eng ko'p ishlatiladigan usul.</p>
+        </div>
+        <div class="panel">
+          <h4>🛡️ Konservativ</h4>
+          <p>Narx OB ga kirgach, <b>M1–M5</b> da CHoCH + yangi kichik OB/FVG paydo bo'lishini kuting va o'shandan kiring.</p>
+          <p class="muted">Eng xavfsiz, kam yolg'on signal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="misol">Savdo misoli (EURUSD, BUY)</h2>
+      <div class="timeline">
+        <div class="tl-item"><h4>1. HTF tahlil (H4)</h4><p>Trend yuqoriga: HH va HL lar. Narx 1.0900 dan 1.0820 gacha korreksiya qilmoqda — Discount zonasi.</p></div>
+        <div class="tl-item"><h4>2. OB ni topish (H1)</h4><p>1.0815–1.0830 da BOS va FVG qoldirgan oxirgi qizil sham — bullish OB. Hali tegilmagan.</p></div>
+        <div class="tl-item"><h4>3. Kirish</h4><p>Limit BUY 1.0830 da. Stop Loss 1.0810 (OB ostida, 20 pip). Take Profit 1.0890 — oldingi high (60 pip). RR = 1:3.</p></div>
+        <div class="tl-item"><h4>4. Boshqaruv</h4><p>Narx 1.0850 ga (1R) yetganda stopni zararsizlikka (1.0832) ko'chiring. 1.0870 da 50% qisman foyda oling.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="xatolar">Ko'p uchraydigan xatolar</h2>
+      <div class="callout warn">
+        <ul class="clean">
+          <li>BOS va displacement siz har bir qarama-qarshi shamni OB deb belgilash.</li>
+          <li>Allaqachon 2–3 marta tegilgan (mitigated) OB dan savdo qilish.</li>
+          <li>H4 trendiga qarshi M5 OB dan savdo qilish.</li>
+          <li>Premium zonasidagi bullish OB dan BUY qilish.</li>
+          <li>Stopni OB ning aynan chetiga qo'yish — spread va sweep uchun joy qoldiring.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="faq">Ko'p beriladigan savollar</h2>
+      <details class="faq"><summary>OB ni tana bo'yicha belgilash kerakmi yoki soya bo'yicha?</summary><div>Ikkala usul ham ishlatiladi. Boshlovchilarga to'liq sham (soya bilan) tavsiya etiladi — kirish ehtimoli yuqoriroq. Tajriba ortgach, tana yoki Mean Threshold dan foydalaning.</div></details>
+      <details class="faq"><summary>OB qancha vaqt amal qiladi?</summary><div>Tegilmaguncha amal qiladi, lekin yangi OB lar eskilariga qaraganda ishonchliroq. HTF (D1, H4) OB lari haftalar davomida ishlashi mumkin.</div></details>
+      <details class="faq"><summary>Supply/Demand zonasi va Order Block farqi nima?</summary><div>Mantiq o'xshash, lekin OB aniqroq: u bitta shamga asoslanadi va BOS, displacement kabi qat'iy shartlarni talab qiladi. Supply/Demand zonalari odatda kengroq bo'ladi.</div></details>
+    </section>
+
+  </main>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/charts.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/layout.js?v=2"></script>
+<script>renderCharts();</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk menejment — Strategiyalar</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Bosh sahifa</a> / Risk menejment</div>
+    <h1>🛡️ Risk menejment</h1>
+    <p class="lead">Eng yaxshi strategiya ham risk nazoratisiz hisobni yo'qotadi. Professional treyderlar avval qancha yo'qotishi mumkinligini, keyin qancha ishlashini o'ylaydi.</p>
+    <div class="meta"><span>📶 Daraja: Barcha uchun</span><span>🧮 2 ta kalkulyator</span><span>🧠 Psixologiya</span></div>
+  </div>
+</section>
+
+<div class="container page-layout">
+  <aside class="toc" id="toc"></aside>
+  <main class="content">
+
+    <section>
+      <h2 id="kalkulyator">Pozitsiya hajmi kalkulyatori</h2>
+      <p>Lot hajmini his-tuyg'u bilan emas, formula bilan tanlang: <b>Hajm = (Balans × Risk%) ÷ Stop masofasi</b>.</p>
+      <div class="grid two">
+        <div class="panel">
+          <form id="calc" class="calc" onsubmit="return false">
+            <label>Hisob balansi ($)<input type="number" id="cBal" value="1000" min="0" step="any"></label>
+            <label>Risk (%)<input type="number" id="cRisk" value="1" min="0" step="any"></label>
+            <label>Kirish narxi<input type="number" id="cEntry" value="1.0850" step="any"></label>
+            <label>Stop Loss narxi<input type="number" id="cSL" value="1.0820" step="any"></label>
+            <label>Risk : Reward (1 : X)<input type="number" id="cRR" value="2" min="0" step="any"></label>
+            <label>Bozor turi
+              <select id="cType">
+                <option value="forex">Forex (1 lot = 100 000)</option>
+                <option value="gold">Oltin XAUUSD (1 lot = 100 oz)</option>
+                <option value="units">Kripto / Aksiya (dona)</option>
+              </select>
+            </label>
+          </form>
+        </div>
+        <div class="panel"><div class="calc-out" id="calcOut" style="margin-top:0"></div></div>
+      </div>
+      <p class="muted" style="margin-top:8px">* Forex hisobi hisob valyutasi USD va juftlik XXX/USD bo'lgan holat uchun. JPY juftliklari va kross-kurslarda pip qiymati farq qiladi.</p>
+    </section>
+
+    <section>
+      <h2 id="expectancy">Kutilgan natija (Expectancy)</h2>
+      <p>Strategiya uzoq muddatda foyda keltiradimi? <b>Expectancy = (Yutuq% × O'rtacha RR) − Yutqazish%</b>. Natija 0 dan katta bo'lsa — strategiya musbat.</p>
+      <div class="grid two">
+        <div class="panel">
+          <form class="calc" onsubmit="return false">
+            <label>Yutuq foizi (%)<input type="number" id="eWin" value="45" min="0" max="100" step="any"></label>
+            <label>O'rtacha RR (1 : X)<input type="number" id="eRR" value="2" min="0" step="any"></label>
+            <label>Oyiga savdolar soni<input type="number" id="eN" value="20" min="0" step="1"></label>
+            <label>Har savdoda risk (%)<input type="number" id="eRisk" value="1" min="0" step="any"></label>
+          </form>
+        </div>
+        <div class="panel"><div class="calc-out" id="expOut" style="margin-top:0"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="qoidalar">Oltin qoidalar</h2>
+      <div class="grid two">
+        <div class="panel">
+          <ul class="clean">
+            <li>Har bir savdoda <b>Stop Loss</b> majburiy. Hech qachon uni uzoqlashtirmang.</li>
+            <li>Bitta savdoda hisobning <b>1–2%</b> idan ko'p risk qilmang.</li>
+            <li>Minimal <b>1:2 Risk/Reward</b>.</li>
+            <li>Kunlik maksimal zarar: <b>3%</b>. Haftalik: <b>6%</b>. Yetganda — savdoni to'xtating.</li>
+            <li>Bir vaqtda ochiq savdolarning umumiy riski <b>3%</b> dan oshmasin.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <ul class="clean">
+            <li>Ketma-ket 2–3 ta zarardan keyin tanaffus qiling.</li>
+            <li>Korrelyatsiyali juftliklarda (EURUSD + GBPUSD) bir yo'nalishda savdo — bu ikki baravar risk.</li>
+            <li>Yangiliklar oldidan pozitsiya hajmini kamaytiring yoki savdo qilmang.</li>
+            <li>Yangi strategiyani avval <b>demo hisobda</b> sinang.</li>
+            <li>Har bir savdoni <b>jurnalga</b> yozing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="rr">Risk/Reward va yutuq foizi</h2>
+      <div class="grid two">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>RR</th><th>Foydaga chiqish uchun minimal yutuq %</th></tr></thead>
+            <tbody>
+              <tr><td>1 : 1</td><td>&gt; 50%</td></tr>
+              <tr><td>1 : 1.5</td><td>&gt; 40%</td></tr>
+              <tr><td>1 : 2</td><td>&gt; 33%</td></tr>
+              <tr><td>1 : 3</td><td>&gt; 25%</td></tr>
+              <tr><td>1 : 4</td><td>&gt; 20%</td></tr>
+              <tr><td>1 : 5</td><td>&gt; 17%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout ok" style="margin:0">✅ <b>Misol:</b> 10 ta savdo, 1:3 RR, 1% risk. Atigi 4 tasi yutsa: 4 × 3% − 6 × 1% = <b>+6%</b>. Ko'p yutish shart emas — to'g'ri RR yetarli.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="drawdown">Drawdown va tiklanish</h2>
+      <p>Zarar va uni tiklash uchun kerakli foyda teng emas. Shuning uchun katta zararlardan qochish hammasidan muhim:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hisob zarari</th><th>Tiklash uchun kerakli foyda</th><th>1% risk bilan ketma-ket zararlar</th></tr></thead>
+          <tbody>
+            <tr><td>10%</td><td>11.1%</td><td>~10 ta</td></tr>
+            <tr><td>20%</td><td>25%</td><td>~22 ta</td></tr>
+            <tr><td>30%</td><td>42.9%</td><td>~35 ta</td></tr>
+            <tr><td>50%</td><td style="color:var(--bear)"><b>100%</b></td><td>~69 ta</td></tr>
+            <tr><td>75%</td><td style="color:var(--bear)"><b>300%</b></td><td>~138 ta</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout info">💡 1% risk bilan hisobni yarmiga tushirish uchun ketma-ket ~69 ta zarar kerak. 10% risk bilan esa atigi 7 ta. <b>Kichik risk — omon qolish kafolati.</b></div>
+    </section>
+
+    <section>
+      <h2 id="psixologiya">Treyding psixologiyasi</h2>
+      <div class="grid two">
+        <div class="panel"><h4>😱 FOMO</h4><p>"Imkoniyatni boy beraman" qo'rquvi. Setapsiz kirish. <b>Yechim:</b> bozor har kuni yangi imkoniyat beradi — tekshiruv ro'yxatisiz kirmang.</p></div>
+        <div class="panel"><h4>😡 Revenge trading</h4><p>Zarardan keyin "qaytarib olish" uchun katta lot bilan kirish. <b>Yechim:</b> kunlik zarar limiti va zarardan keyin 30 daqiqa tanaffus.</p></div>
+        <div class="panel"><h4>🔁 Overtrading</h4><p>Zerikish yoki hayajondan haddan tashqari ko'p savdo. <b>Yechim:</b> kunlik maksimal 2 ta savdo va faqat Killzone vaqtida.</p></div>
+        <div class="panel"><h4>😎 Ortiqcha ishonch</h4><p>Bir necha yutuqdan keyin riskni oshirish. <b>Yechim:</b> risk foizi har doim bir xil — natijadan qat'i nazar.</p></div>
+        <div class="panel"><h4>🙈 Stopni siljitish</h4><p>"Qaytib keladi" deb stopni uzoqlashtirish. <b>Yechim:</b> stop — g'oya noto'g'ri bo'lgan nuqta. Uni faqat foyda tomonga suring.</p></div>
+        <div class="panel"><h4>⏳ Erta yopish</h4><p>Qo'rquvdan foydani juda erta olish. <b>Yechim:</b> qisman yopish va zararsizlik — qolgan qismni maqsadga qo'yib yuboring.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="jurnal">Savdo jurnali shabloni</h2>
+      <p>Har bir savdo uchun quyidagi ma'lumotlarni yozing (Excel, Google Sheets yoki Notion):</p>
+      <div class="table-wrap">
+        <table class="terms">
+          <tbody>
+            <tr><td>Sana / vaqt</td><td>2026-12-05, 13:20 (London KZ)</td></tr>
+            <tr><td>Juftlik / yo'nalish</td><td>EURUSD, SELL</td></tr>
+            <tr><td>Model</td><td>Bank manipulyatsiyasi — London Judas swing</td></tr>
+            <tr><td>Sabab</td><td>D1 bearish bias, Osiyo high sweep, M15 MSS, FVG ga qaytish</td></tr>
+            <tr><td>Kirish / SL / TP</td><td>1.0854 / 1.0872 / 1.0810</td></tr>
+            <tr><td>Risk / RR</td><td>1% / 1:2.4</td></tr>
+            <tr><td>Natija</td><td>+2.4R ✅</td></tr>
+            <tr><td>His-tuyg'u</td><td>Xotirjam, qoidalarga amal qildim</td></tr>
+            <tr><td>Xulosa</td><td>TP1 da qisman yopish to'g'ri bo'ldi</td></tr>
+            <tr><td>Skrinshot</td><td>Kirishdan oldin va keyin</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/charts.js?v=2"></script>
+<script src="js/layout.js?v=2"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d = 2) => Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: d }) : '—';
+
+  function calc() {
+    const bal = +$('cBal').value, risk = +$('cRisk').value;
+    const entry = +$('cEntry').value, sl = +$('cSL').value, rr = +$('cRR').value;
+    const type = $('cType').value;
+    const dist = Math.abs(entry - sl);
+    const riskMoney = bal * risk / 100;
+    const out = $('calcOut');
+    if (!bal || !entry || !sl || !dist) {
+      out.innerHTML = '<div class="warn">Iltimos, balans, kirish va stop loss narxlarini to\'g\'ri kiriting.</div>';
+      return;
+    }
+    const isBuy = entry > sl;
+    const tp = isBuy ? entry + dist * rr : entry - dist * rr;
+    const units = riskMoney / dist;
+    const dec = entry < 10 ? 5 : 2;
+    let sizeLabel = 'Lot hajmi', sizeVal;
+    if (type === 'forex') sizeVal = fmt(units / 100000, 2) + ' lot';
+    else if (type === 'gold') sizeVal = fmt(units / 100, 2) + ' lot';
+    else { sizeLabel = 'Pozitsiya hajmi'; sizeVal = fmt(units, 4) + ' dona'; }
+    const distTxt = type === 'forex' ? fmt(dist * (entry > 20 ? 100 : 10000), 1) + ' pip' : fmt(dist, dec);
+    out.innerHTML = `
+      <div class="stat big"><span>${sizeLabel}</span><b>${sizeVal}</b></div>
+      <div class="stat"><span>Yo'nalish</span><b style="color:${isBuy ? 'var(--bull)' : 'var(--bear)'}">${isBuy ? 'BUY ▲' : 'SELL ▼'}</b></div>
+      <div class="stat"><span>Risk summasi</span><b>$${fmt(riskMoney)}</b></div>
+      <div class="stat"><span>SL masofasi</span><b>${distTxt}</b></div>
+      <div class="stat"><span>Take Profit narxi</span><b>${fmt(tp, dec)}</b></div>
+      <div class="stat"><span>Kutilayotgan foyda</span><b style="color:var(--bull)">$${fmt(riskMoney * rr)}</b></div>
+      <div class="stat"><span>Pozitsiya qiymati</span><b>$${fmt(units * entry)}</b></div>
+      ${risk > 2 ? '<div class="warn">⚠️ Risk 2% dan yuqori — bu xavfli!</div>' : ''}`;
+  }
+
+  function expectancy() {
+    const w = Math.min(100, Math.max(0, +$('eWin').value)) / 100;
+    const rr = +$('eRR').value, n = +$('eN').value, risk = +$('eRisk').value;
+    const e = w * rr - (1 - w);
+    const monthly = e * n * risk;
+    const be = 100 / (1 + rr);
+    const streak = w > 0 && w < 1 ? Math.round(Math.log(n * 12) / -Math.log(1 - w)) : 0;
+    const col = e > 0 ? 'var(--bull)' : 'var(--bear)';
+    $('expOut').innerHTML = `
+      <div class="stat big" style="border-color:${col}"><span>Har bir savdodan kutilgan natija</span><b style="color:${col}">${e >= 0 ? '+' : ''}${fmt(e)} R</b></div>
+      <div class="stat"><span>Oylik taxminiy natija</span><b style="color:${col}">${monthly >= 0 ? '+' : ''}${fmt(monthly, 1)}%</b></div>
+      <div class="stat"><span>Zararsizlik yutuq %</span><b>${fmt(be, 1)}%</b></div>
+      <div class="stat"><span>Yil davomida kutiladigan ketma-ket zararlar</span><b>~${streak} ta</b></div>
+      <div class="stat"><span>Shunda drawdown</span><b>~${fmt(streak * risk, 1)}%</b></div>
+      <div class="${e > 0 ? 'muted' : 'warn'}" style="grid-column:1/-1">${e > 0 ? '✅ Strategiya matematik jihatdan musbat.' : '❌ Strategiya manfiy — RR yoki yutuq foizini oshirish kerak.'}</div>`;
+  }
+
+  document.querySelectorAll('#calc input, #calc select').forEach(el => el.addEventListener('input', calc));
+  ['eWin', 'eRR', 'eN', 'eRisk'].forEach(id => $(id).addEventListener('input', expectancy));
+  calc(); expectancy();
+</script>
+</body>
+</html>

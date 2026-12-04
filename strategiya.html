@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kombinatsiyalangan strategiya — Strategiyalar</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Bosh sahifa</a> / Kombinatsiyalangan strategiya</div>
+    <h1>🎯 Kombinatsiyalangan strategiya</h1>
+    <p class="lead">Eng kuchli setaplar bir nechta tushuncha bir joyda kesishganda (<b>confluence</b>) paydo bo'ladi: likvidlik + struktura + Order Block + FVG + vaqt + sham tasdig'i. Bu bo'limda 3 ta tayyor savdo modeli va kundalik ish tartibi berilgan.</p>
+    <div class="meta"><span>📶 Daraja: O'rta–Yuqori</span><span>⏱️ O'qish: ~30 daqiqa</span><span>🧩 3 ta model</span></div>
+  </div>
+</section>
+
+<div class="container page-layout">
+  <aside class="toc" id="toc"></aside>
+  <main class="content">
+
+    <section>
+      <h2 id="topdown">Top-down tahlil</h2>
+      <p>Har bir savdo yuqoridan pastga tahlil bilan boshlanadi. Har bir timeframe o'z vazifasini bajaradi:</p>
+      <div class="table-wrap">
+        <table class="terms">
+          <thead><tr><th>Timeframe</th><th>Vazifasi</th><th>Nimani belgilaymiz</th></tr></thead>
+          <tbody>
+            <tr><td>W1 / D1</td><td>Umumiy yo'nalish (bias)</td><td>Struktura, PWH/PWL, D1 FVG va OB, Premium/Discount</td></tr>
+            <tr><td>H4</td><td>Asosiy zonalar</td><td>H4 OB, FVG, likvidlik pullari (equal highs/lows)</td></tr>
+            <tr><td>H1</td><td>Kunlik maqsad</td><td>PDH/PDL, sessiya H/L, ichki struktura</td></tr>
+            <tr><td>M15</td><td>Setap</td><td>Sweep, MSS, kirish uchun OB/FVG</td></tr>
+            <tr><td>M5 / M1</td><td>Aniq kirish</td><td>Kichik CHoCH, sham tasdig'i, stop joyi</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout info">💡 Qoida: <b>HTF da yo'nalish, LTF da kirish.</b> Kichik timeframe hech qachon katta timeframe ni bekor qilmaydi.</div>
+    </section>
+
+    <section>
+      <h2 id="modelA">Model A: Sweep + OB + FVG (burilish)</h2>
+      <div class="chart-box" data-chart="COMBO"></div>
+      <div class="legend">
+        <span><i class="lg lq"></i>Likvidlik</span><span><i class="lg ob"></i>Order Block</span>
+        <span><i class="lg fv"></i>FVG</span><span><i class="lg bs"></i>BOS</span><span><i class="lg en"></i>Kirish / TP</span>
+      </div>
+      <div class="grid two">
+        <div class="panel">
+          <h4>📋 Bosqichlar (BUY)</h4>
+          <ol class="steps">
+            <li><b>Kontekst:</b> H4/D1 da narx Discount da yoki HTF bullish OB/FVG da.</li>
+            <li><b>Sweep:</b> narx equal lows (SSL) ostiga tushib, stoplarni yig'adi.</li>
+            <li><b>Displacement + BOS:</b> kuchli yashil shamlar oxirgi swing high ni tana bilan buzadi.</li>
+            <li><b>Zonalar:</b> impulsdagi FVG va undan oldingi OB ni belgilang.</li>
+            <li><b>Kirish:</b> FVG ning CE (50%) da limit BUY.</li>
+            <li><b>Stop:</b> sweep low (OB Low) ostida.</li>
+            <li><b>TP:</b> qarama-qarshi likvidlik (BSL), minimal 1:2.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h4>⭐ Nega kuchli?</h4>
+          <ul class="clean">
+            <li>Likvidlik olingan — banklarga yoqilg'i yig'ilgan.</li>
+            <li>BOS — yo'nalish o'zgarganining isboti.</li>
+            <li>OB + FVG — ikki karra zona tasdig'i.</li>
+            <li>Stop mantiqiy joyda: sweep low buzilsa, g'oya noto'g'ri.</li>
+          </ul>
+          <p class="muted">Batafsil: <a href="orderblock.html" style="color:var(--accent)">Order Block</a>, <a href="fvg.html" style="color:var(--accent)">FVG</a>, <a href="manipulyatsiya.html" style="color:var(--accent)">Bank manipulyatsiyasi</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="modelB">Model B: Silver Bullet (vaqtga asoslangan)</h2>
+      <p>ICT ning mashhur modeli: har kuni aniq <b>1 soatlik oynalarda</b> likvidlik sweep qilinib, FVG hosil bo'ladi. Qoidalari oddiy, shuning uchun boshlovchilarga mos.</p>
+      <div class="sessions">
+        <div class="session" style="border-top-color:#ef4444"><h4>London Silver Bullet</h4><div class="time">13:00 – 14:00</div><p>London Killzone ichida.</p></div>
+        <div class="session" style="border-top-color:#22c55e"><h4>NY AM Silver Bullet</h4><div class="time">20:00 – 21:00</div><p>Eng mashhur va ishonchli oyna.</p></div>
+        <div class="session" style="border-top-color:#3b82f6"><h4>NY PM Silver Bullet</h4><div class="time">00:00 – 01:00</div><p>Kechki sessiya, indekslar uchun.</p></div>
+      </div>
+      <p class="muted" style="margin-top:8px">* Toshkent vaqti, qishki. Yozda 1 soat erta.</p>
+      <ol class="steps">
+        <li>Oyna boshlanishidan oldin eng yaqin likvidlikni (BSL va SSL) belgilang.</li>
+        <li>Oyna ichida narx bir tomondagi likvidlikni olishini kuting.</li>
+        <li>M1–M5 da qarama-qarshi displacement va <b>FVG</b> hosil bo'lsin.</li>
+        <li>FVG ga qaytishda kiring. Stop — FVG ni hosil qilgan swing ortida.</li>
+        <li>TP — qarama-qarshi tomondagi eng yaqin likvidlik. Minimal maqsad: EURUSD 10–15 pip, NAS100 30–50 punkt.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="modelC">Model C: Trend davomi</h2>
+      <div class="chart-box" data-chart="CONTINUATION"></div>
+      <p>Aniq trendda burilishni emas, <b>korreksiyani</b> kutib, trend yo'nalishida kiramiz. Eng kam xavfli model.</p>
+      <ol class="steps">
+        <li>H4 da aniq trend: ketma-ket BOS lar.</li>
+        <li>Oxirgi BOS ni hosil qilgan impulsdagi OB va FVG ni belgilang.</li>
+        <li>Korreksiya FVG/OB ga yetganda (ideal holda Discount da) kiring.</li>
+        <li>Stop — OB ostida. TP — oxirgi high yoki keyingi BSL.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="taqqoslash">Modellarni taqqoslash</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Signal soni</th><th>Yutuq %</th><th>Odatiy RR</th><th>Kimga mos</th></tr></thead>
+          <tbody>
+            <tr><td><b>A — Sweep + OB + FVG</b></td><td>Kuniga 0–1</td><td>O'rta</td><td>1:3 – 1:5</td><td>Sabrli, aniq treyderlar</td></tr>
+            <tr><td><b>B — Silver Bullet</b></td><td>Kuniga 1–2</td><td>O'rta–yuqori</td><td>1:2 – 1:3</td><td>Boshlovchilar, cheklangan vaqt</td></tr>
+            <tr><td><b>C — Trend davomi</b></td><td>Haftasiga 2–4</td><td>Yuqori</td><td>1:2 – 1:3</td><td>Swing treyderlar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:8px">* Ko'rsatkichlar taxminiy va bozor sharoitiga, treyder tajribasiga bog'liq. O'z backtestingizni o'tkazing.</p>
+    </section>
+
+    <section>
+      <h2 id="boshqaruv">Savdo boshqaruvi</h2>
+      <div class="grid three">
+        <div class="panel"><h4>🛡️ Zararsizlik (Breakeven)</h4><p>Narx 1R ga yetganda yoki yangi BOS hosil bo'lganda stopni kirish narxiga ko'chiring.</p></div>
+        <div class="panel"><h4>💰 Qisman yopish</h4><p>TP1 (eng yaqin likvidlik) da 50%, qolganini asosiy maqsadga qoldiring.</p></div>
+        <div class="panel"><h4>📉 Trailing stop</h4><p>Har bir yangi M15 BOS dan keyin stopni oxirgi HL (BUY) yoki LH (SELL) ortiga suring.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="kunlik">Kundalik ish tartibi</h2>
+      <div class="timeline">
+        <div class="tl-item"><h4>10:00 — Tayyorgarlik</h4><p>Iqtisodiy kalendarni tekshiring. D1/H4 bias ni aniqlang. Osiyo high/low, PDH/PDL, HTF FVG/OB larni belgilang.</p></div>
+        <div class="tl-item"><h4>12:00 – 15:00 — London Killzone</h4><p>Manipulyatsiya va setaplarni kuzating. Shartlar bajarilsa — savdo.</p></div>
+        <div class="tl-item"><h4>17:00 – 21:00 — Nyu-York</h4><p>Ikkinchi imkoniyat yoki London savdosini boshqarish. Silver Bullet oynasi.</p></div>
+        <div class="tl-item"><h4>Kun oxiri — Jurnal</h4><p>Har bir savdo (va o'tkazib yuborilgan setap) uchun skrinshot va xulosa yozing.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="checklist">Kirishdan oldin tekshiruv ro'yxati</h2>
+      <div class="panel">
+        <div id="checklist" class="checklist"></div>
+        <div class="progress"><div id="checkBar"></div></div>
+        <p id="checkStatus" class="check-status"></p>
+        <button class="btn btn-ghost small" id="checkReset">Tozalash</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="backtest">Backtest qanday qilinadi</h2>
+      <ol class="steps">
+        <li>TradingView da "Bar Replay" funksiyasini yoqing.</li>
+        <li>Bitta model va bitta juftlikni tanlang (masalan, Model B, EURUSD).</li>
+        <li>Kamida <b>100 ta</b> savdoni qoidalar bo'yicha o'tkazing va jadvalga yozing: sana, yo'nalish, kirish, SL, TP, natija (R da).</li>
+        <li>Yutuq %, o'rtacha RR va <a href="risk.html" style="color:var(--accent)">kutilgan natija (expectancy)</a> ni hisoblang.</li>
+        <li>Natija musbat bo'lsa — 1 oy demo, keyin kichik real hisob.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="faq">Ko'p beriladigan savollar</h2>
+      <details class="faq"><summary>Qaysi modeldan boshlash kerak?</summary><div>Model B (Silver Bullet) — qoidalari aniq va vaqt bilan cheklangan. Kuniga 1 soat ekran oldida o'tirish yetarli.</div></details>
+      <details class="faq"><summary>Bir nechta juftlikda savdo qilsam bo'ladimi?</summary><div>Boshida 1–2 ta juftlik bilan cheklaning (masalan, EURUSD va XAUUSD). Har bir aktivning "xarakteri"ni o'rganish vaqt talab qiladi.</div></details>
+      <details class="faq"><summary>Kuniga nechta savdo qilish kerak?</summary><div>Sifat soni emas. Ko'pincha kuniga 1 ta sifatli savdo yoki umuman savdosiz kun eng yaxshi natija beradi. Kunlik limit: 2 ta savdo.</div></details>
+    </section>
+
+  </main>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/charts.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/layout.js?v=2"></script>
+<script src="js/checklist.js?v=2"></script>
+<script>
+  renderCharts();
+  initChecklist('strategiyalar-checklist', CHECKLIST);
+</script>
+</body>
+</html>

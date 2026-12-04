@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fair Value Gap (FVG) — Strategiyalar</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Bosh sahifa</a> / Fair Value Gap</div>
+    <h1>⚡ Fair Value Gap (FVG)</h1>
+    <p class="lead">FVG — narx shunchalik tez harakatlanganki, bir tomondagi buyurtmalar bajarilmay qolgan "adolatsiz" narx zonasi. Bozor samaradorlikka intiladi, shuning uchun narx ko'pincha bu bo'shliqni to'ldirish uchun qaytadi.</p>
+    <div class="meta"><span>📶 Daraja: O'rta</span><span>⏱️ O'qish: ~25 daqiqa</span><span>🧭 ICT / SMC</span></div>
+  </div>
+</section>
+
+<div class="container page-layout">
+  <aside class="toc" id="toc"></aside>
+  <main class="content">
+
+    <section>
+      <h2 id="nima">FVG nima?</h2>
+      <p>FVG <b>3 ta sham</b> ketma-ketligidan iborat: 1-sham, katta impuls (2-sham) va 3-sham. Agar 1-shamning soyasi bilan 3-shamning soyasi bir-birini qoplamasa, o'rtada <b>bo'shliq</b> qoladi. Bu zonada narx faqat bir tomonga savdo qilgan — xaridor va sotuvchi o'rtasida muvozanat bo'lmagan (<b>imbalance</b>).</p>
+      <div class="grid two">
+        <div class="panel"><h4>BISI — Buyside Imbalance, Sellside Inefficiency</h4><p>Bullish FVG. Faqat xaridorlar savdo qilgan, sotuvchilar uchun "samarasiz" narx yetkazilgan.</p></div>
+        <div class="panel"><h4>SIBI — Sellside Imbalance, Buyside Inefficiency</h4><p>Bearish FVG. Faqat sotuvchilar savdo qilgan, xaridorlar uchun narx samarasiz yetkazilgan.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="turlar">Bullish va Bearish FVG</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h3><span class="tag bull">Bullish FVG</span></h3>
+          <div class="chart-box" data-chart="FVG_BULL"></div>
+          <p><b>3-sham Low &gt; 1-sham High.</b> Narx qaytganda support vazifasini bajaradi.</p>
+        </div>
+        <div class="panel">
+          <h3><span class="tag bear">Bearish FVG</span></h3>
+          <div class="chart-box" data-chart="FVG_BEAR"></div>
+          <p><b>3-sham High &lt; 1-sham Low.</b> Narx qaytganda qarshilik vazifasini bajaradi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="sifat">Sifatli FVG ni qanday tanlash</h2>
+      <p>Grafikda FVG juda ko'p bo'ladi. Faqat quyidagi shartlarga javob beradiganlarini ishlating:</p>
+      <div class="grid two">
+        <div class="panel">
+          <h4>✅ Kuchli FVG</h4>
+          <ul class="clean">
+            <li>Displacement natijasida hosil bo'lgan (katta tanali impuls).</li>
+            <li>Struktura buzilishiga (BOS/MSS) olib kelgan.</li>
+            <li>Likvidlik olingandan keyin paydo bo'lgan.</li>
+            <li>HTF trendi yo'nalishida.</li>
+            <li>Killzone vaqtida (London / Nyu-York) hosil bo'lgan.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h4>❌ Kuchsiz FVG</h4>
+          <ul class="clean">
+            <li>Flat (diapazon) ichida hosil bo'lgan kichik bo'shliqlar.</li>
+            <li>Allaqachon to'liq to'ldirilgan.</li>
+            <li>Trendga qarshi, struktura buzmagan.</li>
+            <li>Osiyo sessiyasidagi past volatillikda hosil bo'lgan.</li>
+            <li>Juda katta — stop haddan tashqari katta bo'ladi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="ce">Consequent Encroachment (CE)</h2>
+      <p><b>CE — FVG ning 50% darajasi.</b> Bu FVG ning "adolatli narxi" hisoblanadi. Kuchli trendda narx ko'pincha FVG ni to'liq to'ldirmaydi — faqat CE gacha keladi va qaytadi.</p>
+      <div class="grid three">
+        <div class="panel"><h4>Yuqori chet</h4><p>Agressiv kirish. Ko'p savdolar bajariladi, RR pastroq.</p></div>
+        <div class="panel"><h4>CE (50%)</h4><p>Eng mashhur kirish nuqtasi. Muvozanatli RR va bajarilish ehtimoli.</p></div>
+        <div class="panel"><h4>Pastki chet</h4><p>Eng yaxshi RR, lekin ko'p savdolar o'tkazib yuboriladi.</p></div>
+      </div>
+      <div class="callout warn">⚠️ Agar sham tanasi FVG ni <b>to'liq</b> yopib o'tsa — FVG o'z kuchini yo'qotdi. U endi Inverse FVG bo'lishi mumkin.</div>
+    </section>
+
+    <section>
+      <h2 id="ifvg">Inverse FVG (IFVG)</h2>
+      <div class="chart-box" data-chart="IFVG"></div>
+      <p>Narx bearish FVG ni tana bilan yuqoriga buzib o'tdi — FVG <b>inversiya</b> bo'lib, endi <b>support</b> sifatida ishlaydi. Bu ko'pincha trend burilishining birinchi belgisi. IFVG ga qaytishda trend yo'nalishida kiriladi.</p>
+    </section>
+
+    <section>
+      <h2 id="boshqa">Boshqa imbalans turlari</h2>
+      <div class="table-wrap">
+        <table class="terms">
+          <thead><tr><th>Turi</th><th>Tavsif</th></tr></thead>
+          <tbody>
+            <tr><td>BPR</td><td><b>Balanced Price Range</b> — qarama-qarshi yo'nalishdagi ikki FVG ustma-ust tushgan zona. Juda kuchli reaksiya beradi.</td></tr>
+            <tr><td>Volume Imbalance</td><td>Ikki qo'shni sham tanalari orasidagi bo'shliq (soyalar qoplaydi, tanalar yo'q). FVG ga o'xshash ishlaydi.</td></tr>
+            <tr><td>Liquidity Void</td><td>Bir necha ketma-ket FVG dan iborat katta bir tomonlama harakat. Narx keyinchalik uni to'ldirishga intiladi.</td></tr>
+            <tr><td>NWOG</td><td><b>New Week Opening Gap</b> — juma yopilishi va dushanba ochilishi orasidagi bo'shliq. Hafta davomida magnit.</td></tr>
+            <tr><td>NDOG</td><td><b>New Day Opening Gap</b> — kunlik yopilish (17:00 NY) va keyingi ochilish orasidagi bo'shliq.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="magnit">FVG — narx magniti</h2>
+      <p>Yuqori timeframe (D1, H4) dagi to'ldirilmagan FVG lar narx uchun <b>maqsad (draw on liquidity)</b> bo'ladi. Agar narx yuqorida D1 bearish FVG bo'lsa va trend yuqoriga bo'lsa, ehtimol narx o'sha zonaga yetib boradi — bu sizning <b>Take Profit</b> nuqtangiz.</p>
+      <div class="callout info">💡 Har kuni ertalab D1 va H4 dagi to'ldirilmagan FVG larni belgilang. Ular kun davomida narx qayerga borishini ko'rsatadi.</div>
+    </section>
+
+    <section>
+      <h2 id="savdo">FVG bilan savdo qilish bosqichlari</h2>
+      <div class="timeline">
+        <div class="tl-item"><h4>1. Yo'nalish</h4><p>H4/D1 da trend va keyingi likvidlik maqsadini aniqlang.</p></div>
+        <div class="tl-item"><h4>2. Displacement</h4><p>Ishchi TF (M15/H1) da trend yo'nalishidagi kuchli impuls va BOS ni kuting.</p></div>
+        <div class="tl-item"><h4>3. FVG ni belgilash</h4><p>Impuls ichidagi birinchi FVG ni va uning CE (50%) darajasini belgilang.</p></div>
+        <div class="tl-item"><h4>4. Kirish</h4><p>Limit order FVG yuqori chetiga yoki CE ga (bullish). Yoki narx FVG ga kirgach M1 da tasdiq kuting.</p></div>
+        <div class="tl-item"><h4>5. Stop Loss</h4><p>FVG hosil qilgan 1-shamning Low i ostida (bullish) yoki impuls boshlangan swing ostida.</p></div>
+        <div class="tl-item"><h4>6. Take Profit</h4><p>Keyingi likvidlik (swing high, equal highs) yoki HTF FVG. Minimal 1:2.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="ob">FVG + Order Block</h2>
+      <p>Eng kuchli zonalar FVG va <a href="orderblock.html" style="color:var(--accent)">Order Block</a> bir-biriga yopishgan joyda bo'ladi: OB — buyurtmalar manbai, FVG — impuls isboti. Narx FVG ni to'ldirib, OB ga yetganda ikki karra tasdiq olinadi.</p>
+      <div class="chart-box" data-chart="CONTINUATION"></div>
+    </section>
+
+    <section>
+      <h2 id="xatolar">Ko'p uchraydigan xatolar</h2>
+      <div class="callout warn">
+        <ul class="clean">
+          <li>Har bir kichik bo'shliqni FVG deb hisoblash.</li>
+          <li>FVG to'liq to'ldirilishini kutib, stopni FVG ichiga qo'yish.</li>
+          <li>HTF trendga qarshi LTF FVG dan savdo qilish.</li>
+          <li>Yangiliklar paytida hosil bo'lgan FVG larga ko'r-ko'rona ishonish.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="faq">Ko'p beriladigan savollar</h2>
+      <details class="faq"><summary>Har bir FVG to'ldiriladimi?</summary><div>Yo'q. Kuchli trendda ko'p FVG lar qisman (CE gacha) to'ldiriladi yoki umuman to'ldirilmaydi. Shuning uchun "FVG albatta to'ldiriladi" deb trendga qarshi savdo qilmang.</div></details>
+      <details class="faq"><summary>FVG uchun eng yaxshi timeframe qaysi?</summary><div>Yo'nalish uchun H4/D1, kirish uchun M5/M15. Scalperlar M1 FVG laridan ham foydalanadi, lekin faqat HTF zonasi ichida.</div></details>
+      <details class="faq"><summary>FVG va oddiy gap farqi nima?</summary><div>Oddiy gap — ikki sham orasida savdo bo'lmagan bo'shliq (bozor yopilganda). FVG esa savdo bo'lgan, lekin faqat bir tomonlama bo'lgan zona — 3 sham orqali aniqlanadi.</div></details>
+    </section>
+
+  </main>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/charts.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/layout.js?v=2"></script>
+<script>renderCharts();</script>
+</body>
+</html>

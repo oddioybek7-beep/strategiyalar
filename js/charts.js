@@ -12,7 +12,7 @@ const COLORS = {
 function drawChart(candles, opts = {}) {
   const W = opts.w || 340;
   const H = opts.h || 200;
-  const padX = 14, padTop = 18, padBot = 14;
+  const padX = 14, padTop = opts.padTop || 18, padBot = 14;
   const right = opts.rightPad || 0;
   const zones = opts.zones || [];
   const lines = opts.lines || [];
@@ -49,8 +49,16 @@ function drawChart(candles, opts = {}) {
     s += `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${Math.max(1, y2 - y1)}" fill="${z.color}" fill-opacity="0.18" stroke="${z.color}" stroke-opacity="0.6" stroke-width="1" rx="2"/>`;
     if (z.label) {
       const ly = z.labelPos === 'bottom' ? y2 - 4 : y1 + 11;
-      s += `<text x="${x2 - 4}" y="${ly}" fill="${z.color}" font-size="10" font-weight="700" text-anchor="end">${z.label}</text>`;
+      const start = z.labelAnchor === 'start';
+      s += `<text x="${start ? x1 + 4 : x2 - 4}" y="${ly}" fill="${z.color}" font-size="10" font-weight="700" text-anchor="${start ? 'start' : 'end'}">${z.label}</text>`;
     }
+  });
+
+  // vertical separators (sessiyalar)
+  (opts.vlines || []).forEach(v => {
+    const vx = x(v.i) - step / 2;
+    s += `<line x1="${vx}" x2="${vx}" y1="4" y2="${H - 4}" stroke="${v.color || '#4b5a73'}" stroke-width="1" stroke-dasharray="2 3"/>`;
+    if (v.label) s += `<text x="${vx + 4}" y="12" fill="${v.color || '#8b97ab'}" font-size="10" font-weight="700">${v.label}</text>`;
   });
 
   // lines
