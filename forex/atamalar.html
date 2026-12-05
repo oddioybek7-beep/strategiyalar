@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forex atamalari va kalkulyatorlar — pips, lot, leverej, marja</title>
+  <meta name="description" content="Forex atamalari lug'ati: pips, lot, spred, leverej, marja, svop, buyruq turlari. Pips qiymati, marja va pozitsiya hajmi kalkulyatorlari.">
+  <link rel="stylesheet" href="css/forex.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<main>
+  <section class="hero small">
+    <div class="container">
+      <div class="crumbs"><a href="index.html">Forex</a> / Atamalar</div>
+      <h1><span class="e">📖</span> Atamalar va kalkulyatorlar</h1>
+      <p class="lead">Forex tilini bilmasdan savdo qilib bo'lmaydi. Quyida eng zarur atamalar oddiy misollar bilan — va bitim ochishdan oldin hisob-kitob qilish uchun kalkulyatorlar.</p>
+      <div class="toc">
+        <a href="#asosiy">Asosiy atamalar</a><a href="#leverej">Leverej va marja</a><a href="#buyruqlar">Buyruq turlari</a>
+        <a href="#hisob">Hisob ko'rsatkichlari</a><a href="#boshqa">Boshqa atamalar</a><a href="#kalk">Pips va marja kalkulyatori</a><a href="#hajm">Pozitsiya hajmi</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="asosiy">
+    <div class="container">
+      <h2>🔤 Asosiy atamalar</h2>
+      <div class="grid two">
+        <dl class="panel terms">
+          <dt>Pips (pip)</dt>
+          <dd>Narxning standart eng kichik o'zgarishi. Ko'p juftliklarda 4-kasr: <code>0.0001</code>. JPY juftliklarida 2-kasr: <code>0.01</code>. EUR/USD 1.0850 → 1.0865 = 15 pips.</dd>
+          <dt>Pipet</dt>
+          <dd>Pipsning 1/10 qismi — 5-kasr (JPY'da 3-kasr). 1.08503 dagi oxirgi "3".</dd>
+          <dt>Lot</dt>
+          <dd>Bitim hajmi birligi: <code>1 lot = 100 000</code>, <code>0.1 lot (mini) = 10 000</code>, <code>0.01 lot (mikro) = 1 000</code> bazaviy valyuta.</dd>
+          <dt>Pips qiymati</dt>
+          <dd>XXX/USD juftliklarida: 1 lot → <b>$10</b>, 0.1 lot → <b>$1</b>, 0.01 lot → <b>$0.10</b> har bir pips uchun.</dd>
+        </dl>
+        <dl class="panel terms">
+          <dt>Spred</dt>
+          <dd>Ask va Bid farqi — har bir bitimning asosiy xarajati. Spred 1.2 pips va 1 lot bo'lsa, bitim $12 minusda ochiladi.</dd>
+          <dt>Komissiya</dt>
+          <dd>ECN hisoblarda spreddan tashqari olinadigan to'lov, odatda 1 lot uchun $5–7 (ikki tomon).</dd>
+          <dt>Svop</dt>
+          <dd>Pozitsiyani tungi rollover'dan o'tkazganda hisoblanadigan foiz to'lovi yoki daromadi. <a class="link" href="sessiyalar.html#rollover">Batafsil →</a></dd>
+          <dt>Long / Short</dt>
+          <dd><b>Long</b> (Buy) — narx o'sishiga savdo. <b>Short</b> (Sell) — narx tushishiga savdo.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="leverej">
+    <div class="container">
+      <h2>⚖️ Leverej va marja</h2>
+      <div class="grid two">
+        <div class="prose">
+          <p><b>Leverej (yelka)</b> — brokerning sizga beradigan "kuchaytirgichi". <code>1:100</code> leverejda har $1 garov uchun $100 lik pozitsiya ochishingiz mumkin.</p>
+          <p><b>Marja</b> — pozitsiyani ochiq tutish uchun hisobingizda "muzlatiladigan" garov. EUR/USD 1.0850, 1 lot (100 000 €) = $108 500 lik pozitsiya. 1:100 leverejda marja = <b>$1 085</b>.</p>
+          <p><b>Muhim tushuncha:</b> leverej foyda va zararni o'zgartirmaydi — ularni <b>pozitsiya hajmi</b> belgilaydi. Leverej faqat qancha katta pozitsiya ochish <i>mumkinligini</i> belgilaydi. Xavf katta leverejda emas, katta lotda.</p>
+          <p>Ko'p mamlakatlarda chakana mijozlar uchun leverej cheklangan: Yevropa Ittifoqi va Britaniyada asosiy juftliklar uchun maksimal <b>1:30</b>, AQShda <b>1:50</b>.</p>
+        </div>
+        <div class="chart">
+          <h3>Narx sizga qarshi 1% yursa — hisobning necha foizi yo'qoladi?</h3>
+          <div id="levChart"></div>
+          <p class="cap">Hisobdagi barcha mablag' to'liq ishlatilganda (maksimal pozitsiya). 1:100 da 1% harakat — butun hisob.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buyruqlar">
+    <div class="container">
+      <h2>📝 Buyruq turlari</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Buyruq</th><th>Nima qiladi</th><th>Qachon ishlatiladi</th></tr></thead>
+          <tbody>
+            <tr><td><b>Market (bozor)</b></td><td>Hozirgi eng yaxshi narxda darhol bajariladi.</td><td>Darhol kirish kerak bo'lganda.</td></tr>
+            <tr><td><b>Buy Limit</b></td><td>Joriy narxdan <b>pastda</b> sotib olish.</td><td>Narx qo'llab-quvvatlash darajasiga (yoki OB/FVG ga) qaytib, so'ng o'sishini kutganda.</td></tr>
+            <tr><td><b>Sell Limit</b></td><td>Joriy narxdan <b>yuqorida</b> sotish.</td><td>Narx qarshilikka ko'tarilib, so'ng tushishini kutganda.</td></tr>
+            <tr><td><b>Buy Stop</b></td><td>Joriy narxdan <b>yuqorida</b> sotib olish.</td><td>Qarshilik yorib o'tilganda o'sishga qo'shilish (breakout).</td></tr>
+            <tr><td><b>Sell Stop</b></td><td>Joriy narxdan <b>pastda</b> sotish.</td><td>Qo'llab-quvvatlash yorib o'tilganda tushishga qo'shilish.</td></tr>
+            <tr><td><b>Stop-loss (SL)</b></td><td>Zarar belgilangan darajaga yetganda pozitsiyani avtomatik yopadi.</td><td><b>Har doim!</b> Har bir bitimda.</td></tr>
+            <tr><td><b>Take-profit (TP)</b></td><td>Foyda belgilangan darajaga yetganda pozitsiyani yopadi.</td><td>Maqsadli darajani oldindan rejalashtirganda.</td></tr>
+            <tr><td><b>Trailing stop</b></td><td>Narx foydangizga yurgan sari stop-loss'ni avtomatik orqasidan suradi.</td><td>Kuchli trendda foydani himoyalab, uni uzaytirish uchun.</td></tr>
+            <tr><td><b>OCO</b></td><td>Ikki buyruq: biri bajarilsa, ikkinchisi bekor qilinadi.</td><td>Narx qaysi tomonga yorib chiqishini bilmaganda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="hisob">
+    <div class="container">
+      <h2>💼 Hisob ko'rsatkichlari</h2>
+      <div class="grid three">
+        <dl class="panel terms"><dt>Balans</dt><dd>Yopilgan bitimlar natijasini hisobga olgan holda hisobdagi pul.</dd><dt>Ekviti (Equity)</dt><dd>Balans + ochiq pozitsiyalarning joriy foyda/zarari. Hisobingizning "haqiqiy" qiymati.</dd></dl>
+        <dl class="panel terms"><dt>Band marja</dt><dd>Ochiq pozitsiyalar uchun muzlatilgan garov.</dd><dt>Erkin marja</dt><dd>Ekviti − band marja. Yangi pozitsiya ochish va zararlarni ko'tarish uchun qolgan pul.</dd></dl>
+        <dl class="panel terms"><dt>Marja darajasi</dt><dd><code>Ekviti ÷ band marja × 100%</code>. 100% dan pasaysa — xavf zonasi.</dd><dt>Margin call / Stop out</dt><dd>Marja darajasi brokerning chegarasigacha (masalan, 100% / 50%) tushganda ogohlantirish yoki pozitsiyalarni majburan yopish.</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="boshqa">
+    <div class="container">
+      <h2>📚 Boshqa muhim atamalar</h2>
+      <div class="grid three">
+        <dl class="panel terms"><dt>Likvidlik</dt><dd>Narxni sezilarli o'zgartirmasdan katta hajmni sotib olish yoki sotish imkoniyati.</dd><dt>Volatillik</dt><dd>Narx o'zgarishining tezligi va kattaligi.</dd><dt>ATR</dt><dd>O'rtacha haqiqiy diapazon — juftlik odatda qancha pips yurishini ko'rsatadigan indikator.</dd></dl>
+        <dl class="panel terms"><dt>Sirpanish (Slippage)</dt><dd>Buyruq so'ralgan narxdan farqli narxda bajarilishi — yangiliklar va past likvidlikda.</dd><dt>Rekvota</dt><dd>Broker narx o'zgargani uchun buyruqni bajarmay, yangi narx taklif qilishi.</dd><dt>Gap</dt><dd>Narxning oraliqsiz sakrashi. <a class="link" href="sessiyalar.html#gap">Batafsil →</a></dd></dl>
+        <dl class="panel terms"><dt>Bull / Bear</dt><dd><b>Buqa</b> — o'sish tarafdori, <b>ayiq</b> — tushish tarafdori.</dd><dt>Xedjlash</dt><dd>Xatarni kamaytirish uchun qarama-qarshi pozitsiya ochish.</dd><dt>Drawdown</dt><dd>Hisobning eng yuqori nuqtasidan pasayishi (foizda).</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="kalk">
+    <div class="container">
+      <h2>🧮 Pips, marja va foyda kalkulyatori</h2>
+      <p class="section-lead">Bitim ochishdan oldin 1 pips qancha turishini, kerakli marjani va mumkin bo'lgan foyda/zararni hisoblang (AQSh dollaridagi hisob uchun).</p>
+      <div class="grid two">
+        <div class="panel calc">
+          <label for="pair">Juftlik turi</label>
+          <select id="pair">
+            <option value="xusd">XXX/USD (EUR/USD, GBP/USD, AUD/USD...)</option>
+            <option value="usdx">USD/XXX (USD/CHF, USD/CAD)</option>
+            <option value="jpy">USD/JPY</option>
+          </select>
+          <label for="price">Joriy narx</label>
+          <input id="price" type="number" step="0.0001" value="1.0850">
+          <label for="lots">Hajm (lot)</label>
+          <input id="lots" type="number" step="0.01" min="0.01" value="0.10">
+          <label for="lev">Leverej</label>
+          <select id="lev"><option>10</option><option>30</option><option>50</option><option selected>100</option><option>200</option><option>500</option></select>
+          <label for="pips">Kutilayotgan harakat (pips)</label>
+          <input id="pips" type="number" step="1" value="30">
+        </div>
+        <div class="panel">
+          <h3>Natija</h3>
+          <div class="result">
+            <div><span>Pozitsiya hajmi</span><b id="rSize">—</b></div>
+            <div><span>Pozitsiya qiymati</span><b id="rNot">—</b></div>
+            <div><span>1 pips qiymati</span><b id="rPip">—</b></div>
+            <div><span>Kerakli marja</span><b id="rMargin">—</b></div>
+            <div><span>Foyda / zarar</span><b id="rPnl">—</b></div>
+          </div>
+          <p class="muted" style="margin-top:14px">Haqiqiy natija spred, komissiya va svopga qarab biroz farq qiladi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hajm">
+    <div class="container">
+      <h2>🎯 Pozitsiya hajmi kalkulyatori</h2>
+      <p class="section-lead">Eng muhim kalkulyator: bitimda hisobning faqat belgilangan foizini xavf ostiga qo'yish uchun qancha lot ochish kerak?</p>
+      <div class="grid two">
+        <div class="panel calc">
+          <label for="bal">Hisob balansi ($)</label>
+          <input id="bal" type="number" value="1000" min="1">
+          <label for="riskP">Bitimdagi risk (%)</label>
+          <input id="riskP" type="number" value="1" step="0.1" min="0.1">
+          <label for="slP">Stop-loss masofasi (pips)</label>
+          <input id="slP" type="number" value="20" min="1">
+          <label for="pv">1 lot uchun pips qiymati ($)</label>
+          <input id="pv" type="number" value="10" step="0.01">
+          <p class="muted" style="margin-top:8px">XXX/USD juftliklarida $10. USD/JPY da ~$6.7 (narx 150 bo'lganda).</p>
+        </div>
+        <div class="panel">
+          <h3>Natija</h3>
+          <div class="result">
+            <div><span>Xavf ostidagi summa</span><b id="sRisk">—</b></div>
+            <div><span>Tavsiya etilgan hajm</span><b id="sLots">—</b></div>
+            <div><span>Stop-loss urilsa zarar</span><b id="sLoss">—</b></div>
+            <div><span>1:2 nisbatda foyda maqsadi</span><b id="sWin">—</b></div>
+          </div>
+          <div class="tip mt">💡 Formula: <code>Lot = (Balans × Risk%) ÷ (SL pips × pips qiymati)</code>. Hajmni har doim stop-loss'ga qarab hisoblang, "his-tuyg'u" bo'yicha emas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="pager"></div>
+<div id="footer"></div>
+
+<script src="js/fx.js?v=1"></script>
+<script>
+  svgBars(document.getElementById("levChart"),
+    [["1:5", 5, C.bull], ["1:10", 10, C.bull], ["1:30", 30, C.accent], ["1:50", 50, C.accent], ["1:100", 100, C.bear]],
+    { label: v => v + "%", fmt: v => v.toFixed(0) + "%", max: 115, h: 280 });
+
+  const $ = id => document.getElementById(id);
+  const money = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const DEF = { xusd: ["1.0850", "0.0001"], usdx: ["0.8800", "0.0001"], jpy: ["150.00", "0.01"] };
+  function calc() {
+    const type = $("pair").value, price = +$("price").value, lots = +$("lots").value, lev = +$("lev").value, pips = +$("pips").value;
+    if (!price || !lots) { ["rSize", "rNot", "rPip", "rMargin", "rPnl"].forEach(i => $(i).textContent = "—"); return; }
+    const units = lots * 100000;
+    let pipVal, notional;
+    if (type === "xusd") { pipVal = units * 0.0001; notional = units * price; }
+    else if (type === "usdx") { pipVal = units * 0.0001 / price; notional = units; }
+    else { pipVal = units * 0.01 / price; notional = units; }
+    $("rSize").textContent = units.toLocaleString("en-US") + (type === "xusd" ? " bazaviy valyuta" : " USD");
+    $("rNot").textContent = money(notional);
+    $("rPip").textContent = money(pipVal);
+    $("rMargin").textContent = money(notional / lev);
+    $("rPnl").textContent = "± " + money(pipVal * pips);
+  }
+  $("pair").addEventListener("change", () => { const d = DEF[$("pair").value]; $("price").value = d[0]; $("price").step = d[1]; calc(); });
+  ["price", "lots", "lev", "pips"].forEach(i => $(i).addEventListener("input", calc));
+  calc();
+
+  function size() {
+    const bal = +$("bal").value, r = +$("riskP").value, sl = +$("slP").value, pv = +$("pv").value;
+    if (!bal || !r || !sl || !pv) { ["sRisk", "sLots", "sLoss", "sWin"].forEach(i => $(i).textContent = "—"); return; }
+    const risk = bal * r / 100, lots = Math.floor(risk / (sl * pv) * 100) / 100;
+    $("sRisk").textContent = money(risk);
+    $("sLots").textContent = lots >= 0.01 ? lots.toFixed(2) + " lot" : "0.01 dan kam — SL ni qisqartiring yoki riskni oshiring";
+    $("sLoss").textContent = lots >= 0.01 ? "−" + money(lots * sl * pv) : "—";
+    $("sWin").textContent = lots >= 0.01 ? "+" + money(lots * sl * pv * 2) : "—";
+  }
+  ["bal", "riskP", "slP", "pv"].forEach(i => $(i).addEventListener("input", size));
+  size();
+</script>
+</body>
+</html>

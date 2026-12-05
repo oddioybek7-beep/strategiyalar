@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forex bozori ochilishi, yopilishi va sessiyalar — Toshkent vaqtida</title>
+  <meta name="description" content="Forex bozori qachon ochiladi va yopiladi, savdo sessiyalari jonli holati, eng faol vaqtlar, gaplar, rollover va bayramlar — Toshkent vaqtida.">
+  <link rel="stylesheet" href="css/forex.css?v=2">
+</head>
+<body>
+<div id="header"></div>
+
+<main>
+  <section class="hero small">
+    <div class="container">
+      <div class="crumbs"><a href="index.html">Forex</a> / Sessiyalar</div>
+      <h1><span class="e">🕐</span> Bozor ochilishi, yopilishi va sessiyalar</h1>
+      <p class="lead">Barcha vaqtlar <b>Toshkent vaqti (UTC+5)</b> bo'yicha va yozgi/qishki vaqtga avtomatik moslashadi. Toshkentda hozir: <b id="nowTash">—</b></p>
+      <div class="toc">
+        <a href="#hafta">Haftalik ochilish/yopilish</a><a href="#jonli">Jonli sessiyalar</a><a href="#batafsil">Har bir sessiya</a>
+        <a href="#faollik">Faollik soatlari</a><a href="#eng-yaxshi">Eng yaxshi vaqt</a><a href="#gap">Dushanba gapi</a>
+        <a href="#rollover">Rollover va svop</a><a href="#bayram">Bayramlar</a><a href="#yozgi">Yozgi vaqt</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hafta">
+    <div class="container">
+      <h2>📅 Bozor qachon ochiladi va yopiladi?</h2>
+      <p class="section-lead">Forex har kuni yopilmaydi — u hafta boshida bir marta ochilib, hafta oxirida bir marta yopiladi. Hafta chegarasi — <b>Nyu-York vaqti bilan soat 17:00</b>.</p>
+      <div class="grid three">
+        <div class="panel good"><h3>🔔 Ochilish</h3><p style="font-size:1.6rem;font-weight:800;color:#fff" id="wkOpen">—</p><p>Yakshanba 17:00 Nyu-York vaqti. Birinchi bo'lib Velington (Yangi Zelandiya) va Sidney ochiladi. Birinchi soatlarda likvidlik juda past, spred keng.</p></div>
+        <div class="panel bad"><h3>🔕 Yopilish</h3><p style="font-size:1.6rem;font-weight:800;color:#fff" id="wkClose">—</p><p>Juma 17:00 Nyu-York vaqti. Oxirgi 1–2 soatda likvidlik kamayadi, treyderlar dam olish kunlari xavfidan qochish uchun pozitsiyalarni yopadi.</p></div>
+        <div class="panel"><h3>⏸️ Dam olish kunlari</h3><p>Shanba va yakshanba bozor yopiq — narx o'zgarmaydi, lekin yangiliklar chiqaveradi. Shuning uchun dushanba ertalab narx juma yopilishidan farqli ochilishi mumkin (<a class="link" href="#gap">gap</a>).</p></div>
+      </div>
+      <p class="muted" style="margin-top:12px">Holat: <b id="mkt">—</b>. Ba'zi brokerlar oltin, indekslar va kripto uchun alohida jadval qo'llaydi — brokeringizning savdo vaqtlarini tekshiring.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="jonli">
+    <div class="container">
+      <h2>🟢 Sessiyalar — jonli holat</h2>
+      <p class="section-lead">Har bir sessiya shu shaharning mahalliy ish soatlari (08:00–17:00) asosida ko'rsatilgan. Oq chiziq — hozirgi vaqt. Har 30 soniyada yangilanadi.</p>
+      <div class="chart" id="timeline"></div>
+      <div class="table-wrap mt">
+        <table>
+          <thead><tr><th>Sessiya</th><th>Toshkent vaqti</th><th>Holat</th><th>Xususiyati</th></tr></thead>
+          <tbody id="sessions"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="batafsil">
+    <div class="container">
+      <h2>🌏 Har bir sessiya batafsil</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h3>🇦🇺 Sidney sessiyasi</h3>
+          <p>Savdo kuni rasman shu yerda boshlanadi. Hajm eng kichik, harakatlar sust.</p>
+          <ul>
+            <li><b>Faol valyutalar:</b> AUD, NZD</li>
+            <li><b>Muhim yangiliklar:</b> RBA stavka qarori, Avstraliya ish o'rinlari va inflyatsiyasi, RBNZ qarori</li>
+            <li><b>Xususiyati:</b> dushanba ertalab gaplar shu yerda ko'rinadi</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>🇯🇵 Tokio (Osiyo) sessiyasi</h3>
+          <p>Osiyo sessiyasi — Tokio, Gonkong, Singapur. Umumiy hajmning sezilarli qismi shu yerda.</p>
+          <ul>
+            <li><b>Faol valyutalar:</b> JPY, AUD, NZD, CNH, SGD</li>
+            <li><b>Muhim yangiliklar:</b> BoJ qarori, Yaponiya inflyatsiyasi, Xitoy ma'lumotlari (PMI, YaIM)</li>
+            <li><b>Xususiyati:</b> ko'pincha diapazon (flet) — "Osiyo diapazoni". Uning yuqori va pastki chegaralari London'da likvidlik nishoniga aylanadi</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>🇬🇧 London (Yevropa) sessiyasi</h3>
+          <p>Dunyodagi eng yirik forex markazi — umumiy hajmning qariyb uchdan bir qismi London orqali o'tadi.</p>
+          <ul>
+            <li><b>Faol valyutalar:</b> EUR, GBP, CHF va barcha asosiy juftliklar</li>
+            <li><b>Muhim yangiliklar:</b> ECB va BoE qarorlari, Yevrozona va Britaniya inflyatsiyasi, PMI</li>
+            <li><b>Xususiyati:</b> ochilishda keskin harakatlar va "soxta yorib o'tishlar" (Judas swing). Kunning asosiy trendi ko'pincha shu yerda boshlanadi</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>🇺🇸 Nyu-York (Amerika) sessiyasi</h3>
+          <p>Ikkinchi eng yirik markaz. AQSh ma'lumotlari butun bozorni harakatlantiradi.</p>
+          <ul>
+            <li><b>Faol valyutalar:</b> USD, CAD va barcha USD juftliklari</li>
+            <li><b>Muhim yangiliklar:</b> NFP, CPI, FOMC, chakana savdo, ISM — <a class="link" href="yangiliklar.html">batafsil</a></li>
+            <li><b>Xususiyati:</b> birinchi yarmi London bilan ustma-ust — eng yuqori volatillik. London yopilgach (Toshkent ~21:00–22:00) harakat sekinlashadi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faollik">
+    <div class="container">
+      <h2>📈 Kun davomida faollik qanday o'zgaradi?</h2>
+      <p class="section-lead">EUR/USD ning soatlik o'rtacha harakati qanday taqsimlanishining <b>taxminiy namunasi</b> (qishki vaqt, Toshkent soati). Aniq raqamlar davrga qarab o'zgaradi, lekin shakl deyarli doim shunday.</p>
+      <div class="chart">
+        <div id="hourly"></div>
+        <p class="cap">Taxminiy, ta'limiy namuna. Eng baland ustunlar — London ochilishi (~13:00) va London + Nyu-York ustma-ust tushgan vaqt (~18:00–21:00). Yozda hammasi 1 soat oldinga suriladi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="eng-yaxshi">
+    <div class="container">
+      <h2>⏰ O'zbekistondagi treyder uchun eng yaxshi vaqtlar</h2>
+      <p class="section-lead">Toshkent vaqti forex uchun juda qulay: eng faol soatlar kunduzi va kechqurun, tunda emas.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Toshkent vaqti (qish / yoz)</th><th>Nima bo'ladi</th><th>Baho</th></tr></thead>
+          <tbody>
+            <tr><td>03:00–12:00 / 02:00–11:00</td><td>Osiyo sessiyasi. Sokin, diapazon. JPY va AUD juftliklari uchun mos.</td><td><span class="tag mid">O'rtacha</span></td></tr>
+            <tr><td>12:00–13:00 / 11:00–12:00</td><td>Frankfurt va London ochilishi. Osiyo diapazonining yorib o'tilishi, soxta harakatlar.</td><td><span class="tag mid">Ehtiyot bo'ling</span></td></tr>
+            <tr><td>13:00–16:00 / 12:00–15:00</td><td>London sessiyasi — kunning asosiy harakati shakllanadi.</td><td><span class="tag low">A'lo</span></td></tr>
+            <tr><td>17:30–18:30 / 16:30–17:30</td><td>AQSh muhim ma'lumotlari (NFP, CPI va boshq. — Nyu-York 08:30).</td><td><span class="tag high">Juda volatil</span></td></tr>
+            <tr><td>18:00–21:00 / 17:00–20:00</td><td>London + Nyu-York ustma-ust — eng yuqori hajm va eng tor spred.</td><td><span class="tag low">Eng yaxshi</span></td></tr>
+            <tr><td>21:00 / 20:00</td><td>London fiksingi (16:00 London) — oy oxirida keskin harakatlar.</td><td><span class="tag mid">Ehtiyot bo'ling</span></td></tr>
+            <tr><td>22:00–03:00 / 21:00–02:00</td><td>Nyu-York ikkinchi yarmi va yopilishi. Harakat sekinlashadi, rollover vaqtida spred kengayadi.</td><td><span class="tag closed">Past</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip mt">✅ Agar kunduzi ishlasangiz, <b>kechqurun 18:00–21:00</b> (London + Nyu-York) eng samarali vaqt. Ertalab ishga ketishdan oldin esa Osiyo diapazonini belgilab qo'yish foydali.</div>
+    </div>
+  </section>
+
+  <section class="section alt" id="gap">
+    <div class="container grid two">
+      <div>
+        <h2>🕳️ Dushanba gapi (Gap)</h2>
+        <div class="prose">
+          <p><b>Gap</b> — narx avvalgi yopilishdan sakrab, oraliqda savdo bo'lmagan holda ochilishi. Forexda bu asosan dushanba ochilishida ro'y beradi: dam olish kunlari muhim yangilik (saylov, urush, markaziy bank bayonoti) chiqsa, bozor yangi narxda ochiladi.</p>
+          <p><b>Xavfi:</b> stop-loss gap ichida qolsa, u belgilangan narxda emas, birinchi mavjud narxda bajariladi — zarar rejalashtirilganidan katta bo'lishi mumkin.</p>
+          <p><b>Himoya:</b> muhim voqealar oldidan juma kuni pozitsiyalarni yopish yoki hajmni kamaytirish.</p>
+          <p>Ko'pincha gaplar keyingi soatlar yoki kunlarda "yopiladi" — narx juma yopilishiga qaytadi. Lekin bu qoida emas.</p>
+        </div>
+      </div>
+      <div class="chart">
+        <h3>Gap misoli (sxematik)</h3>
+        <div id="gapChart"></div>
+        <p class="cap">Juma yopilishi va dushanba ochilishi orasida narx sakraydi, so'ng qisman orqaga qaytadi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rollover">
+    <div class="container">
+      <h2>🔄 Rollover va svop</h2>
+      <div class="grid three">
+        <div class="panel"><h3>⏱️ Rollover nima?</h3><p>Har kuni Nyu-York 17:00 da (Toshkentda qishda 03:00, yozda 02:00) savdo kuni yopiladi. Shu paytda ochiq pozitsiyalar keyingi kunga "o'tkaziladi" va <b>svop</b> hisoblanadi.</p></div>
+        <div class="panel"><h3>💰 Svop</h3><p>Ikki valyuta foiz stavkalari farqi. Yuqori foizli valyutani sotib olgan bo'lsangiz svop <b>olishingiz</b>, past foizlisini sotib olgan bo'lsangiz <b>to'lashingiz</b> mumkin. Broker o'z ustamasini ham qo'shadi.</p></div>
+        <div class="panel"><h3>3️⃣ Uch karra svop</h3><p>Odatda <b>chorshanbadan payshanbaga</b> o'tar kechasi svop uch barobar hisoblanadi — dam olish kunlarini qoplash uchun (spot hisob-kitob 2 kunlik bo'lgani sababli).</p></div>
+      </div>
+      <div class="warn mt">⚠️ Rollover atrofida (Toshkentda ~02:00–04:00) likvidlik juda kam, spred 5–10 barobar kengayishi mumkin. Bu vaqtda tor stop-loss'lar tasodifan urilib ketadi.</div>
+      <div class="note mt">ℹ️ <b>Svopsiz (Islomiy) hisob:</b> ko'p brokerlar svop hisoblanmaydigan hisob turini taklif qiladi. Ba'zilari uning o'rniga belgilangan to'lov oladi — shartlarini oldindan o'qing.</div>
+    </div>
+  </section>
+
+  <section class="section alt" id="bayram">
+    <div class="container">
+      <h2>🎄 Bayramlar va past likvidlik davrlari</h2>
+      <p class="section-lead">Yirik markazlar dam olganda bozor rasman ochiq bo'lsa ham, likvidlik keskin kamayadi: spredlar kengayadi va kutilmagan sakrashlar ro'y beradi.</p>
+      <div class="grid three">
+        <div class="panel"><h3>🎄 Rojdestvo va Yangi yil</h3><p>24-dekabrdan 2-yanvargacha — yilning eng "bo'sh" davri. 25-dekabr va 1-yanvar kunlari ko'p brokerlarda savdo bo'lmaydi yoki qisqartiriladi.</p></div>
+        <div class="panel"><h3>🇺🇸 AQSh bayramlari</h3><p>Shukrona kuni (noyabrning 4-payshanbasi), Mustaqillik kuni (4-iyul), Mehnat kuni va boshqalar — dollar juftliklarida hajm kamayadi.</p></div>
+        <div class="panel"><h3>🇬🇧 Britaniya va Yevropa</h3><p>Pasxa (Xayrli juma va Pasxa dushanbasi), bank bayramlari — London yopiq bo'lganda kunning asosiy harakati yo'qoladi.</p></div>
+        <div class="panel"><h3>🇯🇵 Yaponiya</h3><p>"Oltin hafta" (aprel oxiri — may boshi) va Yangi yil bayramlari — Osiyo sessiyasi juda sokin.</p></div>
+        <div class="panel"><h3>☀️ Yoz oylari</h3><p>Iyul oxiri va avgustda Yevropa va AQSh treyderlari ta'tilda — hajm pasayadi, ba'zan kutilmagan keskin harakatlar bo'ladi.</p></div>
+        <div class="panel"><h3>📆 Oy va chorak oxiri</h3><p>Fondlar portfelni muvozanatlaydi — London fiksingi (16:00 London) atrofida katta oqimlar va g'ayrioddiy harakatlar.</p></div>
+      </div>
+      <p class="muted" style="margin-top:12px">Bayram kunlarini <a class="link" href="saytlar.html">iqtisodiy taqvimlarda</a> (Forex Factory, Investing.com) ko'rish mumkin.</p>
+    </div>
+  </section>
+
+  <section class="section" id="yozgi">
+    <div class="container grid two">
+      <div>
+        <h2>🌞 Yozgi vaqtga o'tish</h2>
+        <div class="prose">
+          <p>O'zbekistonda yozgi vaqt yo'q, lekin AQSh, Yevropa va Avstraliyada bor. Shuning uchun sessiyalar Toshkent vaqtida <b>yil davomida 1 soatga suriladi</b>.</p>
+          <p><b>AQSh:</b> martning 2-yakshanbasidan noyabrning 1-yakshanbasigacha.<br><b>Yevropa:</b> martning oxirgi yakshanbasidan oktyabrning oxirgi yakshanbasigacha.<br><b>Avstraliya (Sidney):</b> aksincha — oktyabrdan aprelgacha.</p>
+          <p>Mart va oktyabr-noyabrdagi 1–3 hafta davomida AQSh va Yevropa vaqtlari mos kelmaydi — London va Nyu-York ustma-ustligi 1 soatga o'zgaradi. Bu sahifadagi jonli jadval buni avtomatik hisobga oladi.</p>
+        </div>
+      </div>
+      <div class="panel gold">
+        <h3>📌 Eslab qolish uchun (Toshkent vaqti)</h3>
+        <table>
+          <thead><tr><th>Voqea</th><th>Qish</th><th>Yoz</th></tr></thead>
+          <tbody>
+            <tr><td>Bozor ochilishi (dushanba)</td><td>03:00</td><td>02:00</td></tr>
+            <tr><td>London ochilishi</td><td>13:00</td><td>12:00</td></tr>
+            <tr><td>AQSh ma'lumotlari (08:30 NY)</td><td>18:30</td><td>17:30</td></tr>
+            <tr><td>Nyu-York birjasi ochilishi</td><td>19:30</td><td>18:30</td></tr>
+            <tr><td>London fiksingi</td><td>21:00</td><td>20:00</td></tr>
+            <tr><td>FOMC qarori (14:00 NY)</td><td>00:00</td><td>23:00</td></tr>
+            <tr><td>Rollover / bozor yopilishi (juma)</td><td>03:00</td><td>02:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="pager"></div>
+<div id="footer"></div>
+
+<script src="js/fx.js?v=1"></script>
+<script>
+  function tick() {
+    const now = new Date(), wk = fxWeekOpenClose(now), closed = fxWeekendClosed(now);
+    document.getElementById("wkOpen").textContent = wk.open;
+    document.getElementById("wkClose").textContent = wk.close;
+    document.getElementById("mkt").textContent = closed ? "hozir bozor yopiq (dam olish kunlari)" : "hozir bozor ochiq";
+    renderSessionTable(document.getElementById("sessions"), document.getElementById("nowTash"));
+    svgSessionTimeline(document.getElementById("timeline"));
+  }
+  tick(); setInterval(tick, 30000);
+
+  const hourly = [4,3,3,5,6,6,7,7,7,6,6,8,14,16,14,12,11,13,19,20,17,12,8,6];
+  svgBars(document.getElementById("hourly"),
+    hourly.map((v, h) => [pad2(h), v, h >= 18 && h <= 20 ? C.accent : h >= 12 && h <= 16 ? C.bull : h >= 3 && h <= 11 ? C.blue : C.purple]),
+    { w: 760, h: 280, label: v => v, fmt: v => v.toFixed(0), max: 24 });
+
+  const fri = makeCandles(1.0850, [[14, 0.0002, 0.0007]], 3);
+  const lastC = fri[fri.length - 1][3];
+  const mon = makeCandles(lastC + 0.0065, [[5, -0.0006, 0.0008], [9, 0.0001, 0.0007]], 11);
+  svgCandles(document.getElementById("gapChart"), fri.concat(mon), {
+    w: 560, h: 300,
+    marks: [{ i: 13.5, text: "Juma yopilishi", left: true, color: C.text }, { i: 14, text: "Dushanba: gap ↑", color: C.accent, dy: 16 }],
+  });
+</script>
+</body>
+</html>

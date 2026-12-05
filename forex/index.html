@@ -3,484 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forex bozori — nima u, qanday ishlaydi va ustunliklari</title>
-  <meta name="description" content="Forex (valyuta) bozori haqida to'liq qo'llanma o'zbek tilida: tarix, hajm, ishtirokchilar, valyuta juftliklari, savdo sessiyalari, asosiy atamalar, ustunliklar va xavflar.">
-  <style>
-    :root {
-      --bg: #0b0f17; --bg2: #111827; --panel: #151d2b; --border: #243044;
-      --text: #e5e9f0; --muted: #8b97ab; --bull: #22c55e; --bear: #ef4444;
-      --accent: #f5b301; --blue: #3b82f6; --purple: #a855f7; --radius: 14px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-    body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    a { color: inherit; text-decoration: none; }
-    b { color: #fff; }
-    .container { width: min(1180px, 92%); margin: 0 auto; }
-
-    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(11,15,23,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-    .logo { font-weight: 700; font-size: 1.2rem; white-space: nowrap; }
-    .nav { display: flex; gap: 4px; flex-wrap: wrap; }
-    .nav a { padding: 7px 11px; border-radius: 8px; color: var(--muted); font-size: .92rem; transition: .2s; }
-    .nav a:hover { color: #fff; background: var(--panel); }
-    @media (max-width: 900px) { .nav { display: none; } }
-
-    .hero { padding: 80px 0 60px; background:
-      radial-gradient(800px 400px at 85% 0%, rgba(245,179,1,.12), transparent 60%),
-      radial-gradient(700px 400px at 0% 100%, rgba(59,130,246,.14), transparent 60%); }
-    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); line-height: 1.12; margin-bottom: 18px;
-      background: linear-gradient(90deg, #fff, #fcd34d); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { font-size: 1.18rem; color: var(--muted); max-width: 780px; margin-bottom: 28px; }
-    .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; border: 1px solid transparent; transition: .2s; }
-    .btn-primary { background: var(--accent); color: #1a1200; }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-ghost { border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--muted); }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 50px; }
-    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-    .stat .v { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
-    .stat .l { color: var(--muted); font-size: .92rem; }
-    @media (max-width: 800px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-    .section { padding: 70px 0; }
-    .section.alt { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 10px; }
-    .section h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .section-lead { color: var(--muted); max-width: 850px; margin-bottom: 30px; font-size: 1.05rem; }
-    .grid { display: grid; gap: 20px; }
-    .grid.two { grid-template-columns: repeat(2, 1fr); }
-    .grid.three { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 900px) { .grid.two, .grid.three { grid-template-columns: 1fr; } }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-    .panel p, .panel li { color: #c9d1dd; }
-    .panel ul { padding-left: 20px; margin-top: 6px; }
-    .panel li + li { margin-top: 4px; }
-
-    .adv { position: relative; padding-top: 54px; }
-    .adv .ico { position: absolute; top: 18px; left: 22px; font-size: 1.6rem; }
-    .adv .n { position: absolute; top: 18px; right: 22px; color: var(--border); font-weight: 800; font-size: 1.4rem; }
-    .adv h3 { color: var(--bull); }
-    .risk h3 { color: var(--bear); }
-
-    .timeline { border-left: 2px solid var(--border); margin-left: 8px; }
-    .tl { position: relative; padding: 0 0 24px 26px; }
-    .tl::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-    .tl .y { font-weight: 700; color: var(--accent); }
-    .tl p { color: #c9d1dd; }
-
-    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
-    .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 10px; }
-    .tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 600; }
-    .tag.open { background: rgba(34,197,94,.15); color: var(--bull); }
-    .tag.closed { background: rgba(139,151,171,.12); color: var(--muted); }
-
-    .bars .row { display: grid; grid-template-columns: 70px 1fr 60px; gap: 12px; align-items: center; margin-bottom: 10px; }
-    .bars .track { background: var(--bg); border-radius: 6px; height: 14px; overflow: hidden; }
-    .bars .fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--purple)); border-radius: 6px; }
-
-    .terms dt { font-weight: 700; color: #fff; margin-top: 14px; }
-    .terms dd { color: #c9d1dd; margin-left: 0; }
-    .terms code { background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--accent); }
-
-    .calc label { display: block; color: var(--muted); font-size: .88rem; margin: 12px 0 4px; }
-    .calc input, .calc select { width: 100%; padding: 10px 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 9px; font: inherit; }
-    .result { margin-top: 18px; display: grid; gap: 10px; }
-    .result div { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; }
-    .result b { color: var(--accent); }
-
-    .steps { counter-reset: s; list-style: none; }
-    .steps li { counter-increment: s; position: relative; padding: 0 0 18px 50px; color: #c9d1dd; }
-    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--panel); border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
-
-    .warn { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.35); border-radius: var(--radius); padding: 20px 22px; }
-    .warn b { color: #fca5a5; }
-
-    footer { padding: 34px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
-    footer a { color: var(--accent); }
-  </style>
+  <title>Forex bozori — to'liq qo'llanma o'zbek tilida</title>
+  <meta name="description" content="Forex (valyuta) bozori bo'yicha to'liq qo'llanma: asoslar, juftliklar, sessiyalar, yangiliklar ta'siri, foydali saytlar, atamalar, ustunliklar va savdo tavsiyalari.">
+  <link rel="stylesheet" href="css/forex.css?v=2">
 </head>
 <body>
-
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a href="#" class="logo">💱 Forex</a>
-    <nav class="nav">
-      <a href="#nima">Nima u?</a>
-      <a href="#tarix">Tarix</a>
-      <a href="#juftliklar">Juftliklar</a>
-      <a href="#sessiyalar">Sessiyalar</a>
-      <a href="#ustunliklar">Ustunliklar</a>
-      <a href="#xavflar">Xavflar</a>
-      <a href="#kalkulyator">Kalkulyator</a>
-      <a href="../index.html">← Strategiyalar</a>
-    </nav>
-  </div>
-</header>
+<div id="header"></div>
 
 <main>
   <section class="hero">
     <div class="container">
       <h1>Forex — dunyodagi eng katta moliyaviy bozor</h1>
-      <p class="lead">Forex (<b>Foreign Exchange</b>, FX) — valyutalar bir-biriga almashtiriladigan global bozor. Bu yerda banklar, kompaniyalar, fondlar, davlatlar va xususiy treyderlar har kuni trillionlab dollarlik valyuta sotib oladi va sotadi.</p>
+      <p class="lead">Forex (<b>Foreign Exchange</b>, FX) — valyutalar bir-biriga almashtiriladigan global bozor. Bu qo'llanmada noldan boshlab hammasi bor: bozor qanday ishlaydi, qachon ochiladi va yopiladi, qaysi yangiliklar narxni tebratadi, ma'lumotni qayerdan olish kerak va qanday qilib xavfsiz savdo qilish mumkin.</p>
       <div class="hero-btns">
-        <a href="#ustunliklar" class="btn btn-primary">Ustunliklarini ko'rish</a>
-        <a href="#nima" class="btn btn-ghost">Asoslardan boshlash</a>
+        <a href="asoslar.html" class="btn btn-primary">Noldan boshlash →</a>
+        <a href="yangiliklar.html" class="btn btn-ghost">📰 Yangiliklar ta'siri</a>
+        <a href="tavsiyalar.html" class="btn btn-ghost">🎯 Savdo tavsiyalari</a>
       </div>
 
       <div class="stats">
         <div class="stat"><div class="v">$9.6 trln</div><div class="l">kunlik o'rtacha savdo hajmi (BIS, 2025-yil aprel)</div></div>
-        <div class="stat"><div class="v">24 / 5</div><div class="l">dushanbadan jumagacha uzluksiz ishlaydi</div></div>
+        <div class="stat"><div class="v">24 / 5</div><div class="l">dushanbadan jumagacha uzluksiz</div></div>
         <div class="stat"><div class="v">~89%</div><div class="l">bitimlarda bir tomoni AQSh dollari</div></div>
         <div class="stat"><div class="v">+28%</div><div class="l">hajm o'sishi 2022-yilga nisbatan</div></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="nima">
+  <section class="section alt">
     <div class="container">
-      <h2>🌍 Forex nima va qanday ishlaydi?</h2>
-      <p class="section-lead">Forexda bitta valyuta boshqasiga nisbatan sotib olinadi. Shuning uchun narx doim <b>juftlik</b> ko'rinishida yoziladi: masalan, <b>EUR/USD = 1.0850</b> degani 1 yevro 1.0850 dollarga teng degani.</p>
-      <div class="grid three">
-        <div class="panel">
-          <h3>🏛️ Markazlashmagan bozor</h3>
-          <p>Forexning birja kabi bitta markaziy binosi yo'q. Savdo banklar, brokerlar va elektron platformalar tarmog'i orqali bevosita (OTC — "over-the-counter") amalga oshiriladi. Yirik markazlar: London, Nyu-York, Singapur, Gonkong, Tokio.</p>
-        </div>
-        <div class="panel">
-          <h3>📈 Qanday foyda olinadi?</h3>
-          <p>Agar EUR/USD o'sadi deb o'ylasangiz — <b>sotib olasiz (Buy / Long)</b>. Tushadi deb o'ylasangiz — <b>sotasiz (Sell / Short)</b>. Foyda yoki zarar kirish va chiqish narxi orasidagi farqdan kelib chiqadi.</p>
-        </div>
-        <div class="panel">
-          <h3>💡 Nega valyuta narxi o'zgaradi?</h3>
-          <ul>
-            <li>Markaziy bank foiz stavkalari</li>
-            <li>Inflyatsiya, YaIM, ishsizlik ma'lumotlari</li>
-            <li>Savdo balansi va kapital oqimlari</li>
-            <li>Siyosiy voqealar va geosiyosat</li>
-            <li>Bozor kayfiyati (risk-on / risk-off)</li>
-          </ul>
-        </div>
-      </div>
-
-      <h2 style="margin-top:50px">👥 Bozor ishtirokchilari</h2>
-      <p class="section-lead">Bozorni asosan yirik moliyaviy institutlar harakatlantiradi — xususiy (chakana) treyderlar umumiy hajmning kichik qismini tashkil qiladi.</p>
-      <div class="grid three">
-        <div class="panel"><h3>🏦 Markaziy banklar</h3><p>Pul-kredit siyosatini yuritadi, foiz stavkalarini belgilaydi, ba'zan milliy valyutani barqarorlashtirish uchun bozorga bevosita aralashadi (intervensiya).</p></div>
-        <div class="panel"><h3>🏢 Tijorat va investitsiya banklari</h3><p>Diler banklar o'zaro savdosi umumiy hajmning qariyb yarmini tashkil qiladi (2025-yilda ~46%). Ular narx kotirovkalarini beradi va likvidlik yaratadi.</p></div>
-        <div class="panel"><h3>📊 Fondlar va institutlar</h3><p>Xedj-fondlar, pensiya fondlari, sug'urta kompaniyalari va aktivlarni boshqaruvchilar xorijiy investitsiyalari uchun valyuta sotib oladi va xatarni xedjlaydi.</p></div>
-        <div class="panel"><h3>🚢 Xalqaro kompaniyalar</h3><p>Eksport-import qiluvchi korporatsiyalar to'lovlar uchun valyuta almashtiradi va kurs o'zgarishidan himoyalanish uchun forward shartnomalar tuzadi.</p></div>
-        <div class="panel"><h3>🧑‍💻 Chakana treyderlar</h3><p>Brokerlar orqali internetda savdo qiluvchi xususiy shaxslar. Ular odatda leverej (yelka) yordamida kichik kapital bilan katta pozitsiya ochadi.</p></div>
-        <div class="panel"><h3>🤖 Algoritmik savdo</h3><p>Yuqori chastotali savdo (HFT) firmalari va avtomatlashtirilgan tizimlar soniyaning ulushlarida minglab bitim tuzib, likvidlikni oshiradi.</p></div>
-      </div>
+      <h2>🟢 Bozor hozir</h2>
+      <p class="section-lead">Toshkentda hozir: <b id="nowTash">—</b>. Bozor har hafta <b id="wkOpen">—</b> da ochilib, <b id="wkClose">—</b> da yopiladi (Toshkent vaqti). Batafsil — <a href="sessiyalar.html" class="link">Sessiyalar sahifasida</a>.</p>
+      <div class="chart" id="timeline"></div>
     </div>
   </section>
 
-  <section class="section alt" id="tarix">
+  <section class="section">
     <div class="container">
-      <h2>📜 Qisqacha tarix</h2>
-      <p class="section-lead">Zamonaviy forex bozori nisbatan yosh — u 1970-yillarda suzuvchi valyuta kurslari tizimi paydo bo'lgandan keyin shakllandi.</p>
-      <div class="timeline">
-        <div class="tl"><span class="y">1876–1914</span><p><b>Oltin standarti.</b> Valyutalar ma'lum miqdordagi oltinga bog'langan, kurslar deyarli o'zgarmas edi.</p></div>
-        <div class="tl"><span class="y">1944</span><p><b>Bretton-Vuds kelishuvi.</b> Asosiy valyutalar AQSh dollariga, dollar esa oltinga (1 unsiya = $35) bog'landi. XVF va Jahon banki tashkil topdi.</p></div>
-        <div class="tl"><span class="y">1971</span><p><b>"Nikson shoki".</b> AQSh dollarni oltinga almashtirishni to'xtatdi — Bretton-Vuds tizimi qulay boshladi.</p></div>
-        <div class="tl"><span class="y">1973</span><p><b>Suzuvchi kurslar.</b> Yirik valyutalar kursi talab va taklif asosida erkin belgilana boshladi — zamonaviy forex tug'ildi.</p></div>
-        <div class="tl"><span class="y">1990-yillar</span><p><b>Elektron savdo.</b> Internet va elektron platformalar paydo bo'lib, oddiy odamlar ham brokerlar orqali forexda savdo qila boshladi.</p></div>
-        <div class="tl"><span class="y">1999</span><p><b>Yevro joriy etildi</b> va tez orada dunyodagi ikkinchi eng ko'p savdo qilinadigan valyutaga aylandi.</p></div>
-        <div class="tl"><span class="y">2025</span><p><b>Rekord hajm.</b> BIS so'rovnomasiga ko'ra, kunlik savdo hajmi ~$9.6 trillionga yetdi.</p></div>
-      </div>
+      <h2>📚 Bo'limlar</h2>
+      <p class="section-lead">Har bir mavzu alohida sahifada — batafsil ma'lumot, jadvallar, grafiklar va amaliy maslahatlar bilan. Yangi boshlovchi bo'lsangiz, tartib bilan o'qing.</p>
+      <div class="grid three" id="cards"></div>
     </div>
   </section>
 
-  <section class="section" id="juftliklar">
-    <div class="container">
-      <h2>💱 Valyuta juftliklari</h2>
-      <p class="section-lead">Juftlikdagi birinchi valyuta — <b>bazaviy</b>, ikkinchisi — <b>kotirovka</b> valyutasi. Juftliklar likvidligiga qarab uch guruhga bo'linadi.</p>
-      <div class="grid three">
-        <div class="panel">
-          <h3>⭐ Asosiy (Majors)</h3>
-          <p>AQSh dollari ishtirok etadigan eng likvid juftliklar. Spred eng past.</p>
-          <ul>
-            <li><b>EUR/USD</b> — "Fiber", eng ko'p savdo qilinadi</li>
-            <li><b>USD/JPY</b> — "Gofer"</li>
-            <li><b>GBP/USD</b> — "Kabel"</li>
-            <li><b>USD/CHF</b> — "Svissi"</li>
-            <li><b>AUD/USD</b> — "Ozzi"</li>
-            <li><b>USD/CAD</b> — "Luni"</li>
-            <li><b>NZD/USD</b> — "Kivi"</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>🔀 Kross (Minors)</h3>
-          <p>Dollarsiz, lekin yirik valyutalardan tuzilgan juftliklar.</p>
-          <ul>
-            <li><b>EUR/GBP</b></li>
-            <li><b>EUR/JPY</b></li>
-            <li><b>GBP/JPY</b> — juda volatil</li>
-            <li><b>AUD/JPY</b></li>
-            <li><b>EUR/CHF</b></li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>🌐 Ekzotik (Exotics)</h3>
-          <p>Yirik valyuta + rivojlanayotgan davlat valyutasi. Spred katta, harakatlar keskin.</p>
-          <ul>
-            <li><b>USD/TRY</b> — turk lirasi</li>
-            <li><b>USD/ZAR</b> — JAR randi</li>
-            <li><b>USD/MXN</b> — Meksika pesosi</li>
-            <li><b>EUR/PLN</b> — Polsha zlotiysi</li>
-            <li><b>USD/RUB</b>, <b>USD/KZT</b> va boshqalar</li>
-          </ul>
-        </div>
+  <section class="section alt">
+    <div class="container grid three">
+      <div class="panel gold">
+        <h3>🧭 Kimlar uchun?</h3>
+        <p>Forex haqida hech narsa bilmaydigan yangi boshlovchilar uchun ham, bilimini tartibga solmoqchi bo'lgan treyderlar uchun ham. Hammasi o'zbek tilida, sodda tushuntirilgan.</p>
       </div>
-
-      <div class="grid two" style="margin-top:20px">
-        <div class="panel bars">
-          <h3>📊 Eng ko'p savdo qilinadigan valyutalar</h3>
-          <p class="muted" style="color:var(--muted);font-size:.88rem;margin-bottom:14px">Bitimlardagi ulushi, taxminan (har bir bitimda 2 ta valyuta bo'lgani uchun jami 200%). Manba: BIS Triennial Survey.</p>
-          <div id="bars"></div>
-        </div>
-        <div class="panel">
-          <h3>🧮 Narxni qanday o'qish kerak?</h3>
-          <p><b>EUR/USD 1.0850 / 1.0852</b></p>
-          <ul>
-            <li><b>Bid (1.0850)</b> — broker sizdan sotib oladigan narx (siz sotasiz)</li>
-            <li><b>Ask (1.0852)</b> — broker sizga sotadigan narx (siz sotib olasiz)</li>
-            <li><b>Spred</b> — ular orasidagi farq: 2 pips. Bu brokerning daromadi va sizning savdo xarajatingiz</li>
-          </ul>
-          <p style="margin-top:12px">Agar EUR/USD 1.0850 dan 1.0950 ga ko'tarilsa, yevro dollarga nisbatan qimmatlashgan — 100 pips harakat.</p>
-        </div>
+      <div class="panel gold">
+        <h3>📈 Keyingi qadam</h3>
+        <p>Asoslarni o'rganib bo'lgach, amaliy strategiyalarga o'ting: <a class="link" href="../shamlar.html">Yapon shamlari</a>, <a class="link" href="../orderblock.html">Order Block</a>, <a class="link" href="../fvg.html">FVG</a>, <a class="link" href="../manipulyatsiya.html">bank manipulyatsiyasi</a>.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="sessiyalar">
-    <div class="container">
-      <h2>🕐 Savdo sessiyalari</h2>
-      <p class="section-lead">Forex Sidneyda dushanba ertalab ochilib, Nyu-Yorkda juma kechqurun yopiladi. Vaqtlar <b>Toshkent vaqti (UTC+5)</b> bo'yicha, har bir shaharning mahalliy ish soatlari (08:00–17:00) asosida hisoblangan — yozgi/qishki vaqt avtomatik hisobga olinadi. Holat jonli yangilanadi.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Sessiya</th><th>Toshkent vaqti</th><th>Holat</th><th>Xususiyati</th></tr></thead>
-          <tbody id="sessions"></tbody>
-        </table>
-      </div>
-      <p style="color:var(--muted);margin-top:14px">Hozir Toshkentda: <b id="nowTash">—</b>. 🔥 Eng faol vaqt — <b>London va Nyu-York sessiyalari ustma-ust tushadigan</b> soatlar: bu paytda hajm va volatillik eng yuqori bo'ladi.</p>
-    </div>
-  </section>
-
-  <section class="section" id="atamalar">
-    <div class="container">
-      <h2>📖 Asosiy atamalar</h2>
-      <p class="section-lead">Forexda savdo qilishdan oldin bu tushunchalarni yaxshi bilish shart.</p>
-      <div class="grid two">
-        <dl class="panel terms">
-          <dt>Pips (pip)</dt>
-          <dd>Narxning eng kichik standart o'zgarishi. Ko'p juftliklarda to'rtinchi kasr (<code>0.0001</code>), JPY juftliklarida ikkinchi kasr (<code>0.01</code>).</dd>
-          <dt>Lot</dt>
-          <dd>Bitim hajmi birligi. <code>1 standart lot = 100 000</code> bazaviy valyuta, mini lot = 10 000, mikro lot = 1 000.</dd>
-          <dt>Spred</dt>
-          <dd>Bid va Ask narxlari orasidagi farq — har bir bitimning asosiy xarajati.</dd>
-          <dt>Svop</dt>
-          <dd>Pozitsiyani tun bo'yi ochiq qoldirganda valyutalar foiz stavkalari farqiga qarab hisoblanadigan to'lov yoki daromad.</dd>
-        </dl>
-        <dl class="panel terms">
-          <dt>Leverej (yelka)</dt>
-          <dd>Brokerdan olinadigan "qarz" kuch. <code>1:100</code> yelkada $1 000 bilan $100 000 lik pozitsiya ochish mumkin. Foydani ham, zararni ham ko'paytiradi.</dd>
-          <dt>Marja</dt>
-          <dd>Pozitsiyani ochiq tutish uchun hisobda "muzlatiladigan" garov summasi.</dd>
-          <dt>Margin call / Stop out</dt>
-          <dd>Zarar tufayli mablag' marja talabidan kamayib ketganda broker ogohlantiradi yoki pozitsiyalarni majburan yopadi.</dd>
-          <dt>Stop-loss / Take-profit</dt>
-          <dd>Zararni cheklash va foydani belgilangan darajada avtomatik olish uchun qo'yiladigan buyruqlar.</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="ustunliklar">
-    <div class="container">
-      <h2>✅ Forex bozorining ustunliklari</h2>
-      <p class="section-lead">Nega forex dunyodagi eng mashhur savdo bozorlaridan biri? Uni aksiyalar, kripto va boshqa bozorlardan ajratib turadigan asosiy afzalliklar:</p>
-      <div class="grid three" id="advantages"></div>
-    </div>
-  </section>
-
-  <section class="section" id="xavflar">
-    <div class="container">
-      <h2>⚠️ Kamchiliklari va xavflari</h2>
-      <p class="section-lead">Ustunliklar bilan birga forex jiddiy xavflarga ham ega. Ularni bilmasdan savdo qilish — kapitalni yo'qotishning eng tez yo'li.</p>
-      <div class="grid three" id="risks"></div>
-      <div class="warn" style="margin-top:24px">
-        <p><b>Muhim statistika:</b> Yevropa regulyatorlari talabiga ko'ra brokerlar e'lon qiladigan ma'lumotlarga ko'ra, CFD va forex bilan savdo qiladigan chakana hisoblarning taxminan <b>70–80 foizi pul yo'qotadi</b>. Asosiy sabablar — haddan tashqari leverej, risk menejmentning yo'qligi va hissiyotga berilish.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="kalkulyator">
-    <div class="container">
-      <h2>🧮 Pips va marja kalkulyatori</h2>
-      <p class="section-lead">Bitim ochishdan oldin 1 pips qancha turishini, kerakli marjani va mumkin bo'lgan foyda/zararni hisoblang.</p>
-      <div class="grid two">
-        <div class="panel calc">
-          <label for="pair">Juftlik turi</label>
-          <select id="pair">
-            <option value="xusd">XXX/USD (EUR/USD, GBP/USD, AUD/USD...)</option>
-            <option value="jpy">USD/JPY</option>
-          </select>
-          <label for="price">Joriy narx</label>
-          <input id="price" type="number" step="0.0001" value="1.0850">
-          <label for="lots">Hajm (lot)</label>
-          <input id="lots" type="number" step="0.01" min="0.01" value="0.10">
-          <label for="lev">Leverej</label>
-          <select id="lev">
-            <option>10</option><option>30</option><option>50</option><option selected>100</option><option>200</option><option>500</option>
-          </select>
-          <label for="pips">Kutilayotgan harakat (pips)</label>
-          <input id="pips" type="number" step="1" value="30">
-        </div>
-        <div class="panel">
-          <h3>Natija</h3>
-          <div class="result">
-            <div><span>Pozitsiya hajmi</span><b id="rSize">—</b></div>
-            <div><span>1 pips qiymati</span><b id="rPip">—</b></div>
-            <div><span>Kerakli marja</span><b id="rMargin">—</b></div>
-            <div><span>Foyda / zarar</span><b id="rPnl">—</b></div>
-          </div>
-          <p style="color:var(--muted);margin-top:16px;font-size:.9rem">Hisob AQSh dollaridagi hisob uchun. Haqiqiy natija spred, komissiya va svopga qarab biroz farq qiladi.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="boshlash">
-    <div class="container grid two">
-      <div>
-        <h2>🚀 Qanday boshlash kerak?</h2>
-        <p class="section-lead">Shoshilmang — birinchi maqsad pul topish emas, kapitalni saqlab qolishni o'rganish.</p>
-        <ol class="steps">
-          <li><b>Nazariyani o'rganing</b> — juftliklar, pips, lot, leverej, texnik va fundamental tahlil asoslari.</li>
-          <li><b>Litsenziyalangan broker tanlang</b> — FCA (Buyuk Britaniya), ASIC (Avstraliya), CySEC (Kipr), NFA/CFTC (AQSh) kabi nufuzli regulyatorlar nazoratidagi brokerni.</li>
-          <li><b>Demo hisobda mashq qiling</b> — kamida 1–3 oy virtual pul bilan, real sharoitda.</li>
-          <li><b>Savdo rejasini yozing</b> — qaysi juftlik, qaysi vaqt, kirish/chiqish qoidalari, bitta bitimdagi risk (1–2%).</li>
-          <li><b>Kichik real hisob bilan boshlang</b> — yo'qotishga tayyor bo'lgan summa bilan, past leverejda.</li>
-          <li><b>Savdo jurnalini yuriting</b> — har bir bitimni tahlil qilib, xatolardan saboq oling.</li>
-        </ol>
-      </div>
-      <div class="panel">
-        <h3>📚 Saytimizdagi strategiyalar</h3>
-        <p>Asoslarni o'rganib bo'lgach, amaliy strategiyalarga o'ting:</p>
-        <ul>
-          <li><a href="../shamlar.html" style="color:var(--accent)">🕯️ Yapon shamlari</a></li>
-          <li><a href="../orderblock.html" style="color:var(--accent)">🧱 Order Block</a></li>
-          <li><a href="../fvg.html" style="color:var(--accent)">⚡ Fair Value Gap</a></li>
-          <li><a href="../manipulyatsiya.html" style="color:var(--accent)">🏦 Bank manipulyatsiyasi</a></li>
-          <li><a href="../strategiya.html" style="color:var(--accent)">🎯 Strategiyalar kombinatsiyasi</a></li>
-          <li><a href="../risk.html" style="color:var(--accent)">🛡️ Risk menejment</a></li>
-          <li><a href="../mashq.html" style="color:var(--accent)">🧠 Mashq va test</a></li>
-        </ul>
+      <div class="panel gold">
+        <h3>⚠️ Eslatma</h3>
+        <p>Chakana treyderlarning ko'pchiligi pul yo'qotadi. Avval demo hisobda mashq qiling va faqat yo'qotishga tayyor bo'lgan mablag' bilan savdo qiling.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="container">
-    <p>Manbalar: <a href="https://www.bis.org/press/p250930.htm" target="_blank" rel="noopener">BIS Triennial Survey 2025</a>, <a href="https://www.bis.org/statistics/rpfx25_fx.htm" target="_blank" rel="noopener">BIS — OTC FX turnover, April 2025</a>.</p>
-    <p style="margin-top:8px">⚠️ Faqat ta'limiy maqsadda. Moliyaviy maslahat emas. Leverej bilan savdo qilish yuqori xavfga ega va siz kiritgan barcha mablag'ni yo'qotishingiz mumkin.</p>
-    <p style="margin-top:8px"><a href="../index.html">← Treyding strategiyalari bosh sahifasi</a></p>
-  </div>
-</footer>
+<div id="footer"></div>
 
+<script src="js/fx.js?v=1"></script>
 <script>
-  // Ustunliklar
-  const ADV = [
-    ['💧', 'Eng yuqori likvidlik', 'Kuniga ~$9.6 trillion savdo — dunyodagi eng likvid bozor. Asosiy juftliklarda istalgan hajmdagi bitim bir zumda, sezilarli sirpanishsiz bajariladi.'],
-    ['🕐', '24 soat, haftada 5 kun', 'Sessiyalar Sidney → Tokio → London → Nyu-York tartibida almashadi. Ish yoki o\'qishdan bo\'sh vaqtingizda, kechqurun ham savdo qilish mumkin.'],
-    ['💸', 'Past savdo xarajatlari', 'Asosiy juftliklarda spred ko\'pincha 0.1–1 pips. Ko\'p brokerlar alohida komissiya olmaydi yoki juda kam oladi.'],
-    ['↕️', 'Ikki tomonlama savdo', 'Narx o\'sganda ham (Buy), tushganda ham (Sell) foyda olish mumkin. Aksiyalardagi kabi "short" uchun cheklovlar yo\'q.'],
-    ['⚖️', 'Leverej imkoniyati', 'Kichik kapital bilan katta pozitsiya ochish mumkin. To\'g\'ri ishlatilsa — kapital samaradorligini oshiradi (lekin xavfni ham!).'],
-    ['🪙', 'Kichik kapital bilan boshlash', 'Mikro va sent hisoblar tufayli $10–100 bilan ham real bozorda tajriba orttirish mumkin.'],
-    ['🧭', 'Manipulyatsiyaga chidamli', 'Bozor juda katta va markazlashmagan — bitta o\'yinchi uzoq muddat narxni boshqara olmaydi (markaziy banklardan tashqari).'],
-    ['📰', 'Shaffof harakatlantiruvchilar', 'Narxga ta\'sir qiluvchi omillar — foiz stavkalari, inflyatsiya, ishsizlik — oldindan e\'lon qilinadigan iqtisodiy taqvimda ko\'rinib turadi.'],
-    ['🧪', 'Bepul demo hisoblar', 'Deyarli barcha brokerlar virtual pul bilan cheksiz mashq qilish imkonini beradi — pulsiz o\'rganish mumkin.'],
-    ['🌐', 'Juda ko\'p imkoniyat', 'O\'nlab juftliklar, shuningdek oltin, neft, indekslar — bitta platformada turli bozorlar va strategiyalar.'],
-    ['🤖', 'Avtomatlashtirish', 'MetaTrader, cTrader kabi platformalarda savdo robotlari (EA) va indikatorlar orqali strategiyani avtomatlashtirish oson.'],
-    ['📊', 'Texnik tahlilga mos', 'Yuqori likvidlik tufayli darajalar, trendlar va patternlar boshqa bozorlarga qaraganda aniqroq ishlaydi.'],
-  ];
-  document.getElementById('advantages').innerHTML = ADV.map((a, i) => `
-    <div class="panel adv"><span class="ico">${a[0]}</span><span class="n">${String(i + 1).padStart(2, '0')}</span>
-    <h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
-
-  // Xavflar
-  const RISKS = [
-    ['🎢', 'Leverej — ikki tomonlama qilich', '1:100 yelkada narx sizga qarshi atigi 1% harakat qilsa, kiritilgan marjaning hammasi yo\'qolishi mumkin.'],
-    ['🌪️', 'Yuqori volatillik', 'Yangiliklar (NFP, foiz stavkasi qarorlari) paytida narx soniyalarda yuzlab pips sakrashi va stop-loss sirpanishi mumkin.'],
-    ['🕵️', 'Firibgar brokerlar', 'Litsenziyasiz "brokerlar" va "kafolatlangan daromad" va\'dalari — eng keng tarqalgan firibgarlik turi. Faqat regulyatsiyalangan brokerlarni tanlang.'],
-    ['🧠', 'Psixologik bosim', 'Qo\'rquv va ochko\'zlik, zararni "qaytarish" uchun ortiqcha savdo (overtrading) — ko\'p treyderlarning asosiy muammosi.'],
-    ['📉', 'Kafolat yo\'q', 'Hech qanday strategiya 100% ishlamaydi. Bank omonatidan farqli o\'laroq, kapital sug\'urtalanmagan.'],
-    ['⏳', 'Vaqt va bilim talab qiladi', 'Barqaror natijaga erishish uchun oylar va yillar davomida o\'rganish, tahlil va intizom kerak.'],
-  ];
-  document.getElementById('risks').innerHTML = RISKS.map(r => `
-    <div class="panel adv risk"><span class="ico">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
-
-  // Valyuta ulushlari (taxminiy, BIS Triennial Survey)
-  const CUR = [['USD', 89], ['EUR', 29], ['JPY', 17], ['GBP', 10], ['CNY', 8], ['AUD', 6], ['CAD', 6], ['CHF', 6]];
-  document.getElementById('bars').innerHTML = CUR.map(c => `
-    <div class="row"><b>${c[0]}</b><div class="track"><div class="fill" style="width:${c[1]}%"></div></div><span>~${c[1]}%</span></div>`).join('');
-
-  // Sessiyalar (har bir shaharning mahalliy 08:00–17:00 ish soatlari)
-  const SESS = [
-    ['🇦🇺 Sidney', 'Australia/Sydney', 'Hafta shu yerda ochiladi. Harakat sust, AUD va NZD faol.'],
-    ['🇯🇵 Tokio', 'Asia/Tokyo', 'JPY, AUD, NZD juftliklari faol. Ko\'pincha diapazon (flet) shakllanadi.'],
-    ['🇬🇧 London', 'Europe/London', 'Eng katta markaz. EUR, GBP, CHF faol, kun trendi ko\'pincha shu yerda boshlanadi.'],
-    ['🇺🇸 Nyu-York', 'America/New_York', 'USD bo\'yicha muhim yangiliklar. London bilan ustma-ust paytda eng yuqori hajm.'],
-  ];
-  function offsetMin(tz, d) {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d);
-    const g = t => +parts.find(p => p.type === t).value;
-    return (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute')) - Math.floor(d.getTime() / 60000) * 60000) / 60000;
+  document.getElementById("cards").innerHTML = FX_PAGES.slice(1).map((p, i) => `
+    <a href="${p.href}" class="panel card"><span class="ico">${p.icon}</span><span class="n">${String(i + 1).padStart(2, "0")}</span>
+      <h3>${p.title}</h3><p>${p.desc}</p><span class="go">O'qish →</span></a>`).join("");
+  function tick() {
+    const now = new Date(), wk = fxWeekOpenClose(now);
+    document.getElementById("nowTash").textContent = hhmm(now.getUTCHours() * 60 + now.getUTCMinutes() + TASH) + (fxWeekendClosed(now) ? " (bozor yopiq — dam olish kunlari)" : " (bozor ochiq)");
+    document.getElementById("wkOpen").textContent = wk.open;
+    document.getElementById("wkClose").textContent = wk.close;
+    svgSessionTimeline(document.getElementById("timeline"));
   }
-  const pad = n => String(n).padStart(2, '0');
-  const fmt = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
-  function renderSessions() {
-    const now = new Date();
-    const tash = 5 * 60;
-    const utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
-    const weekend = (() => { const d = now.getUTCDay(), h = now.getUTCHours(); return d === 6 || (d === 0 && h < 21) || (d === 5 && h >= 22); })();
-    document.getElementById('sessions').innerHTML = SESS.map(([name, tz, note]) => {
-      const off = offsetMin(tz, now);
-      const startUtc = 8 * 60 - off, endUtc = 17 * 60 - off;
-      const s = ((startUtc % 1440) + 1440) % 1440, e = ((endUtc % 1440) + 1440) % 1440;
-      const open = !weekend && (s < e ? utcMin >= s && utcMin < e : utcMin >= s || utcMin < e);
-      return `<tr><td><b>${name}</b></td><td>${fmt(startUtc + tash)} – ${fmt(endUtc + tash)}</td>
-        <td><span class="tag ${open ? 'open' : 'closed'}">${open ? '● Ochiq' : 'Yopiq'}</span></td><td style="color:#c9d1dd">${note}</td></tr>`;
-    }).join('');
-    document.getElementById('nowTash').textContent = fmt(utcMin + tash) + (weekend ? ' (dam olish kunlari — bozor yopiq)' : '');
-  }
-  renderSessions();
-  setInterval(renderSessions, 30000);
-
-  // Kalkulyator
-  const $ = id => document.getElementById(id);
-  const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function calc() {
-    const type = $('pair').value, price = +$('price').value, lots = +$('lots').value, lev = +$('lev').value, pips = +$('pips').value;
-    const units = lots * 100000;
-    if (!price || !lots) { ['rSize','rPip','rMargin','rPnl'].forEach(i => $(i).textContent = '—'); return; }
-    let pipVal, margin;
-    if (type === 'xusd') { pipVal = units * 0.0001; margin = units * price / lev; }
-    else { pipVal = units * 0.01 / price; margin = units / lev; }
-    $('rSize').textContent = units.toLocaleString('en-US') + (type === 'xusd' ? ' bazaviy valyuta' : ' USD');
-    $('rPip').textContent = money(pipVal);
-    $('rMargin').textContent = money(margin);
-    $('rPnl').textContent = '± ' + money(pipVal * pips);
-  }
-  $('pair').addEventListener('change', () => { $('price').value = $('pair').value === 'jpy' ? '150.00' : '1.0850'; $('price').step = $('pair').value === 'jpy' ? '0.01' : '0.0001'; calc(); });
-  ['price', 'lots', 'lev', 'pips'].forEach(i => $(i).addEventListener('input', calc));
-  calc();
+  tick(); setInterval(tick, 30000);
 </script>
 </body>
 </html>

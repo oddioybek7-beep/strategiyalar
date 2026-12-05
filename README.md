@@ -16,7 +16,21 @@ Treyding strategiyalari bo'yicha o'zbek tilidagi interaktiv veb-sayt.
 | 🎯 `strategiya.html` | Kombinatsiya: top-down tahlil, 3 ta model (Sweep+OB+FVG, Silver Bullet, Trend davomi), kundalik reja |
 | 🛡️ `risk.html` | Risk menejment: pozitsiya hajmi va expectancy kalkulyatorlari, drawdown, psixologiya, jurnal |
 | 🧠 `mashq.html` | Pattern topish viktorinasi va 15 savollik bilim testi |
-| 💱 `forex/index.html` | Forex bozori: nima u, tarix, ishtirokchilar, juftliklar, jonli sessiyalar, atamalar, 12 ta ustunlik, xavflar, pips/marja kalkulyatori |
+| 💱 `forex/` | **Forex qo'llanmasi** — 9 ta alohida sahifa (pastda) |
+
+### 💱 Forex bo'limi (`forex/`)
+
+| Sahifa | Mazmuni |
+|---|---|
+| `index.html` | Bosh sahifa: bozor hozir ochiqmi, jonli sessiyalar shkalasi, bo'limlar |
+| `asoslar.html` | Forex nima, bitim misoli, narx nega o'zgaradi, ishtirokchilar, bozor tuzilmasi, BIS statistikasi, tarix |
+| `juftliklar.html` | Asosiy, kross va ekzotik juftliklar, kunlik diapazon, valyuta guruhlari, korrelyatsiya |
+| `sessiyalar.html` | Bozor ochilishi/yopilishi, jonli sessiyalar (Toshkent vaqti), faollik soatlari, gap, rollover, bayramlar, yozgi vaqt |
+| `yangiliklar.html` | Yangiliklar ta'siri, NFP/CPI/FOMC jadvali, markaziy banklar, kutilmagan voqealar, taqvimni o'qish, yangilikda savdo |
+| `saytlar.html` | 37 ta sayt (taqvim, yangilik, rasmiy, grafik, sentiment, ta'lim, regulyator) va "nimalar kerak" tekshiruv ro'yxati |
+| `atamalar.html` | Atamalar lug'ati, buyruq turlari, pips/marja va pozitsiya hajmi kalkulyatorlari |
+| `ustunliklar.html` | 12 ta ustunlik, xavflar, aksiyalar va kripto bilan taqqoslash, kimga mos |
+| `tavsiyalar.html` | 10 ta oltin qoida, risk menejment, savdo rejasi, bitimdan oldin tekshiruv, psixologiya, broker tanlash, boshlash yo'li |
 
 ## Ishga tushirish
 
