@@ -16,6 +16,7 @@ Treyding strategiyalari bo'yicha o'zbek tilidagi interaktiv veb-sayt.
 | 🎯 `strategiya.html` | Kombinatsiya: top-down tahlil, 3 ta model (Sweep+OB+FVG, Silver Bullet, Trend davomi), kundalik reja |
 | 🛡️ `risk.html` | Risk menejment: pozitsiya hajmi va expectancy kalkulyatorlari, drawdown, psixologiya, jurnal |
 | 🧠 `mashq.html` | Pattern topish viktorinasi va 15 savollik bilim testi |
+| 💱 `forex/index.html` | Forex bozori: nima u, tarix, ishtirokchilar, juftliklar, jonli sessiyalar, atamalar, 12 ta ustunlik, xavflar, pips/marja kalkulyatori |
 
 ## Ishga tushirish
 
