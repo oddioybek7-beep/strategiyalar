@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://oddioybek7-beep.github.io/strategiyalar/"><img src="assets/banner.svg" width="100%" alt="Treyding strategiyalari" /></a>
+</p>
+
 # 📈 Strategiyalar
 
 Treyding strategiyalari bo'yicha o'zbek tilidagi interaktiv veb-sayt.
